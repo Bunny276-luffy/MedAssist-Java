@@ -1,5 +1,6 @@
 package com.medassist.ui;
 
+import com.medassist.model.DoseLog;
 import com.medassist.model.Language;
 import com.medassist.model.Medication;
 import com.medassist.model.MedicationStatus;
@@ -7,8 +8,9 @@ import com.medassist.model.Patient;
 import com.medassist.util.AppConstants;
 import com.medassist.util.FileStorageUtil;
 import com.medassist.voice.LanguagePack;
+import com.medassist.voice.SpeechAdapter;
 import com.medassist.voice.VoiceEngine;
-import com.medassist.voice.WindowsSpeechRecognizer;
+import com.medassist.service.MedicationValidator;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -18,6 +20,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.io.IOException;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -79,12 +82,16 @@ public class VoicePanel extends JPanel {
     private JButton    recordBtn;
     private Timer      recordTimer;
     private int        recordSeconds = 0;
-    private final WindowsSpeechRecognizer speechRecognizer = new WindowsSpeechRecognizer();
+    private final SpeechAdapter speechAdapter;
+    private final MedicationValidator validator;
 
     public VoicePanel(Patient patient, VoiceEngine voiceEngine) {
         this.patient = patient;
         this.voiceEngine = voiceEngine;
         this.selectedLanguage = patient.getLanguage();
+        this.speechAdapter = new SpeechAdapter(voiceEngine);
+        this.validator = MedicationValidator.getInstance();
+        this.validator.initialize();
         setLayout(new BorderLayout(0, 12));
         setBackground(BG);
         setBorder(new EmptyBorder(20, 20, 20, 20));
@@ -384,14 +391,15 @@ public class VoicePanel extends JPanel {
     // ── Command Processing ──────────────────────────────────────────────────────
 
     /**
-     * Toggles microphone recording on/off using Windows Speech Recognition.
+     * Toggles microphone recording on/off using cross-platform SpeechAdapter.
      * On recognition result, fills the command input field with the transcription.
+     * Shows review dialog for exact-first medication matching + confirmation.
      */
     private void toggleRecording() {
         if (recording) {
             // Stop early
             recording = false;
-            speechRecognizer.stopListening();
+            speechAdapter.stopListening();
             if (recordTimer != null) recordTimer.stop();
             recordBtn.setText("🎙️");
             recordBtn.setToolTipText("Click to record voice command");
@@ -422,8 +430,9 @@ public class VoicePanel extends JPanel {
         });
         recordTimer.start();
 
-        speechRecognizer.startListening(
-            // onResult — show Review dialog before processing
+        speechAdapter.startListening(
+            selectedLanguage,
+            // onResult — show Review dialog before processing with exact-first matching
             transcribed -> SwingUtilities.invokeLater(() -> {
                 recording = false;
                 if (recordTimer != null) recordTimer.stop();
@@ -441,8 +450,8 @@ public class VoicePanel extends JPanel {
                     return;
                 }
 
-                // Show Review & Confirm dialog
-                showReviewDialog(transcribed);
+                // Show Review & Confirm dialog with exact-first medication matching
+                showReviewDialogWithValidation(transcribed);
             }),
             // onError
             error -> SwingUtilities.invokeLater(() -> {
@@ -460,29 +469,24 @@ public class VoicePanel extends JPanel {
     }
 
     /**
-     * Shows a modal dialog displaying what was recognised.
-     * The first line is the best guess; subsequent lines are alternates.
-     * The user can edit the text before pressing Process or dismiss with Cancel.
+     * Shows a review dialog with live medication validation before processing voice commands.
      *
      * @param rawTranscription newline-separated recognition results (best guess first)
      */
-    private void showReviewDialog(String rawTranscription) {
+    private void showReviewDialogWithValidation(String rawTranscription) {
         String[] lines   = rawTranscription.split("\n", -1);
         String   bestGuess = lines[0].trim();
 
-        // Build dialog panel
         JPanel panel = new JPanel(new BorderLayout(0, 10));
         panel.setBackground(new Color(22, 27, 34));
         panel.setBorder(new EmptyBorder(14, 16, 14, 16));
-        panel.setPreferredSize(new Dimension(520, lines.length > 1 ? 220 : 160));
+        panel.setPreferredSize(new Dimension(560, lines.length > 1 ? 280 : 210));
 
-        // Header
-        JLabel heard = new JLabel("🎙️  I heard:");
+        JLabel heard = new JLabel("🎙️  I heard (read-back spoken in " + selectedLanguage.name() + "):");
         heard.setFont(FONT_BOLD);
         heard.setForeground(TEXT_MUT);
         panel.add(heard, BorderLayout.NORTH);
 
-        // Editable text field with the best guess
         JTextField editField = new JTextField(bestGuess);
         editField.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         editField.setBackground(new Color(15, 20, 32));
@@ -497,7 +501,6 @@ public class VoicePanel extends JPanel {
         center.setOpaque(false);
         center.add(editField, BorderLayout.NORTH);
 
-        // Show alternate results if available
         if (lines.length > 1) {
             JPanel alts = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
             alts.setOpaque(false);
@@ -515,17 +518,24 @@ public class VoicePanel extends JPanel {
             center.add(alts, BorderLayout.CENTER);
         }
 
-        JLabel hint = new JLabel("✏️  Correct any mistakes, then press Process.");
-        hint.setFont(FONT_SMALL);
-        hint.setForeground(new Color(139, 148, 158));
-        center.add(hint, BorderLayout.SOUTH);
+        // Live validation warning label
+        JLabel validationLabel = new JLabel(" ");
+        validationLabel.setFont(FONT_SMALL);
+        validationLabel.setForeground(AMBER);
+        validationLabel.setBorder(new EmptyBorder(8, 0, 0, 0));
+        updateValidationPreview(bestGuess, validationLabel);
+        editField.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { updateValidationPreview(editField.getText(), validationLabel); }
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { updateValidationPreview(editField.getText(), validationLabel); }
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { updateValidationPreview(editField.getText(), validationLabel); }
+        });
+        center.add(validationLabel, BorderLayout.SOUTH);
 
         panel.add(center, BorderLayout.CENTER);
 
-        // Show dialog
         int result = JOptionPane.showConfirmDialog(
                 this, panel,
-                "Review Voice Input",
+                "Review & Confirm Voice Input",
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
 
@@ -537,16 +547,36 @@ public class VoicePanel extends JPanel {
                 setStatus("✅  Transcribed: \"" + corrected + "\"  — processing…", GREEN);
                 appendLog("[VOICE]", "TRANSCRIBED",
                         "Recognised & confirmed: \"" + corrected + "\"", "{}");
-                // Auto-process after confirm
                 processCommand();
             }
         } else {
-            // User cancelled — put text in field for manual editing
             commandInput.setForeground(TEXT_PRI);
             commandInput.setText(bestGuess);
             commandInput.selectAll();
             commandInput.requestFocus();
             setStatus("✏️  Edit the transcription and press Process or Enter.", AMBER);
+        }
+    }
+
+    private void updateValidationPreview(String text, JLabel target) {
+        Map<String, String> details = voiceEngine.extractMedicationDetails(text);
+        String drug = details.getOrDefault("drugName", "");
+        if (drug.isBlank()) {
+            target.setForeground(TEXT_MUT);
+            target.setText("✏️  Review carefully before pressing OK.");
+            return;
+        }
+        MedicationValidator.ValidationResult vr = validator.validateDrugName(drug);
+        if (!vr.hasMatch()) {
+            target.setForeground(RED);
+            target.setText("⚠  \"" + drug + "\" not found in offline drug reference.");
+        } else if (vr.getMatchType() != MedicationValidator.ValidationResult.MatchType.EXACT) {
+            target.setForeground(AMBER);
+            target.setText("⚠  Uncertain match: \"" + drug + "\" → did you mean \""
+                    + vr.getPrimaryMatch().getGenericName() + "\"?");
+        } else {
+            target.setForeground(GREEN);
+            target.setText("✓  Exact match: " + vr.getPrimaryMatch().getGenericName());
         }
     }
 
@@ -644,7 +674,9 @@ public class VoicePanel extends JPanel {
     }
 
     /**
-     * Handles CMD_ADD: extracts details and schedules a new medication.
+     * Handles CMD_ADD: validates drug name (exact-first matching), checks for
+     * duplicate medications, interaction warnings, and LASA warnings before adding.
+     * Uses explicit two-step confirmation for similar/fuzzy drug names.
      */
     private String handleAdd(Map<String, String> details) {
         String drug  = details.getOrDefault("drugName",  "");
@@ -656,20 +688,129 @@ public class VoicePanel extends JPanel {
             return "❌  Could not detect a drug name. Try: \"add Aspirin 100mg at 9am\"";
         }
 
+        String cleanDrug = capitalize(drug);
+
+        // ── Step 1: MedicationValidator validation (exact-first matching) ──
+        MedicationValidator.ValidationResult validation = validator.validateDrugName(cleanDrug);
+
+        if (!validation.hasMatch()) {
+            return "❌  Medication \"" + cleanDrug + "\" not found in offline reference database. "
+                    + validation.getMessage()
+                    + " Please verify spelling or add manually via the Medications tab.";
+        }
+
+        String canonicalName = validation.getPrimaryMatch().getGenericName();
+        boolean isExact = validation.getMatchType() == MedicationValidator.ValidationResult.MatchType.EXACT;
+
+        // ── Step 2: Confirmation for similar (non-exact) names ──
+        if (!isExact) {
+            return "⚠  Did you mean \"" + canonicalName + "\" instead of \"" + cleanDrug + "\"? "
+                    + "Please confirm by saying \"add " + canonicalName + " " + dose + " at "
+                    + (timeS.isBlank() ? "9am" : timeS) + "\" or edit via the Medications tab.";
+        }
+
+        // ── Step 3: Duplicate-medication check (canonical + formulation aware) ──
+        if (validator.isDuplicateInPatientList(canonicalName, patient.getMedications())) {
+            return "⚠  \"" + canonicalName + "\" is already in your medication list. "
+                    + "Use \"schedule " + canonicalName + " at <time>\" to update its time instead.";
+        }
+
+        // ── Step 4: Collect dosage, interaction, duplicate-therapy, and LASA warnings ──
+        List<String> existingNames = patient.getMedications().stream()
+                .map(Medication::getDrugName).toList();
+        StringBuilder warnings = new StringBuilder();
+
+        MedicationValidator.DosageValidationResult dosageVal =
+                validator.validateDosage(canonicalName, dose);
+        if (!dosageVal.isValid()) {
+            warnings.append("⚠  Dosage warning: ").append(dosageVal.message()).append("\n");
+        }
+
+        List<MedicationValidator.InteractionWarning> interactions =
+                validator.checkInteractions(canonicalName, existingNames);
+        if (!interactions.isEmpty()) {
+            warnings.append("⚠  Interaction warning(s) for ").append(canonicalName).append(":\n");
+            for (MedicationValidator.InteractionWarning iw : interactions) {
+                warnings.append("  • [").append(iw.severity()).append("] with ")
+                        .append(iw.drugB()).append(": ")
+                        .append(iw.clinicalEffect()).append(" — ").append(iw.management()).append("\n");
+            }
+        }
+
+        List<MedicationValidator.DuplicateTherapyWarning> dupTherapies =
+                validator.checkDuplicateTherapy(canonicalName, existingNames);
+        if (!dupTherapies.isEmpty()) {
+            warnings.append("⚠  Duplicate-therapy warning(s):\n");
+            for (MedicationValidator.DuplicateTherapyWarning dw : dupTherapies) {
+                warnings.append("  • [").append(dw.severity()).append("] ")
+                        .append(dw.category()).append(" (with ").append(dw.existingDrug()).append("): ")
+                        .append(dw.warning()).append("\n");
+            }
+        }
+
+        List<MedicationValidator.LasaWarning> lasaWarnings =
+                validator.checkLasaWarnings(canonicalName);
+        if (!lasaWarnings.isEmpty()) {
+            warnings.append("⚠  Look-Alike/Sound-Alike (LASA) warning(s):\n");
+            for (MedicationValidator.LasaWarning lw : lasaWarnings) {
+                String counterparts = lw.getPair() == null ? "" :
+                        lw.getPair().stream()
+                                .filter(p -> p != null && !p.equalsIgnoreCase(canonicalName))
+                                .distinct()
+                                .reduce((a, b) -> a + " / " + b)
+                                .orElse("");
+                warnings.append("  • [").append(lw.getSeverity()).append("] ")
+                        .append(canonicalName).append(" vs ").append(counterparts)
+                        .append(" — ").append(lw.getRisk()).append("\n");
+            }
+        }
+
+        // ── Step 5: Mandatory confirmation on EDT before saving ──
         LocalTime scheduledTime;
         try {
             scheduledTime = timeS.isBlank()
                     ? LocalTime.now().plusHours(1).withSecond(0).withNano(0)
                     : LocalTime.parse(timeS);
         } catch (DateTimeParseException e) {
-            scheduledTime = LocalTime.now().plusHours(1).withSecond(0).withNano(0);
+            return "❌  Invalid time format \"" + timeS + "\". Use e.g. \"at 9am\" or \"at 21:00\".";
         }
 
-        Medication med = new Medication(capitalize(drug), dose, freq, scheduledTime, false);
-        patient.addMedication(med);
-        try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+        String confirmPrompt = (warnings.isEmpty() ? "" : warnings + "\n")
+                + "Confirm adding \"" + canonicalName + "\" (" + dose + ", " + freq
+                + ") at " + scheduledTime + "?";
 
-        return "✅  Added " + capitalize(drug) + " (" + dose + ") scheduled at "
+        boolean[] confirmed = {false};
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                int choice = JOptionPane.showConfirmDialog(
+                        VoicePanel.this,
+                        confirmPrompt,
+                        warnings.isEmpty() ? "Confirm Add Medication" : "⚠  Safety Warning — Confirm Add",
+                        JOptionPane.YES_NO_OPTION,
+                        warnings.isEmpty() ? JOptionPane.QUESTION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+                confirmed[0] = (choice == JOptionPane.YES_OPTION);
+            });
+        } catch (Exception e) {
+            return "❌  Confirmation dialog failed; medication was NOT added.";
+        }
+
+        if (!confirmed[0]) {
+            return "⚠  Cancelled by user — \"" + canonicalName + "\" was NOT added."
+                    + (warnings.isEmpty() ? "" : "\n" + warnings);
+        }
+
+        Medication med = new Medication(canonicalName, dose, freq, scheduledTime, false);
+        patient.addMedication(med);
+        try {
+            FileStorageUtil.savePatient(patient);
+        } catch (IOException ex) {
+            patient.getMedications().remove(med);
+            return "❌  FAILED to save patient records: " + ex.getMessage()
+                    + ". Medication was NOT saved.";
+        }
+
+        return (warnings.isEmpty() ? "" : warnings + "\n")
+                + "✅  Added " + canonicalName + " (" + dose + ") scheduled at "
                 + scheduledTime + " — " + freq + ".";
     }
 
@@ -717,21 +858,37 @@ public class VoicePanel extends JPanel {
             }
             target = match.get();
         } else {
-            // Mark the first PENDING medication
-            target = patient.getMedications().stream()
+            // Never silently guess when multiple medications are pending
+            List<Medication> pending = patient.getMedications().stream()
                     .filter(m -> m.getStatus() == MedicationStatus.PENDING)
-                    .findFirst().orElse(null);
-            if (target == null) {
+                    .toList();
+            if (pending.isEmpty()) {
                 return "ℹ  No pending medications found to mark as taken.";
             }
+            if (pending.size() > 1) {
+                String names = pending.stream().map(Medication::getDrugName)
+                        .reduce((a, b) -> a + ", " + b).orElse("");
+                return "⚠  Multiple pending medications found (" + names
+                        + "). Please specify the exact drug name, e.g. \"mark "
+                        + pending.get(0).getDrugName() + " as taken\".";
+            }
+            target = pending.get(0);
         }
 
         if (target.getStatus() == MedicationStatus.TAKEN) {
             return "ℹ  " + target.getDrugName() + " is already marked as taken.";
         }
 
+        MedicationStatus prev = target.getStatus();
         target.setStatus(MedicationStatus.TAKEN);
-        try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+        try {
+            FileStorageUtil.saveDoseLog(new DoseLog(
+                    target.getDrugName(), target.getScheduledTime(), LocalTime.now(), MedicationStatus.TAKEN));
+            FileStorageUtil.savePatient(patient);
+        } catch (IOException ex) {
+            target.setStatus(prev);
+            return "❌  FAILED to persist dose status for " + target.getDrugName() + ": " + ex.getMessage();
+        }
 
         return LanguagePack.get(selectedLanguage, LanguagePack.KEY_TAKEN_CONFIRM)
                 + "\n✅  Marked: " + target.getDrugName();
@@ -746,32 +903,48 @@ public class VoicePanel extends JPanel {
         if (!drug.isBlank()) {
             Optional<Medication> match = findMedication(drug);
             if (match.isPresent()) {
-                match.get().setStatus(MedicationStatus.MISSED);
-                try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+                Medication target = match.get();
+                MedicationStatus prev = target.getStatus();
+                target.setStatus(MedicationStatus.MISSED);
+                try {
+                    FileStorageUtil.saveDoseLog(new DoseLog(
+                            target.getDrugName(), target.getScheduledTime(), null, MedicationStatus.MISSED));
+                    FileStorageUtil.savePatient(patient);
+                } catch (IOException ex) {
+                    target.setStatus(prev);
+                    return "❌  FAILED to persist missed status for " + target.getDrugName() + ": " + ex.getMessage();
+                }
                 return LanguagePack.get(selectedLanguage, LanguagePack.KEY_MISSED_ALERT)
-                        + "\n⚠  Logged missed dose: " + match.get().getDrugName();
+                        + "\n⚠  Logged missed dose: " + target.getDrugName();
             }
+            return "❌  Medication \"" + capitalize(drug) + "\" not found (exact match required).";
         }
         return LanguagePack.get(selectedLanguage, LanguagePack.KEY_MISSED_ALERT)
-                + "\n⚠  Please go to the Medications tab to update the status manually.";
+                + "\n⚠  Please specify the exact medication name or update it in the Medications tab.";
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────────────
 
     /**
-     * Finds a medication in the patient's list by fuzzy name match (case-insensitive,
-     * allows partial match if no exact match is found).
+     * Finds a medication in the patient's list using strict exact-first matching
+     * (never silent {@code String.contains()} confusion between drugs such as
+     * {@code "Aspirin"} and {@code "Aspirin EC"}).
      *
-     * @param drug partial or full drug name
+     * @param drug medication name
      * @return matching Optional Medication
      */
     private Optional<Medication> findMedication(String drug) {
-        String lower = drug.toLowerCase().trim();
-        // Exact match
-        Optional<Medication> exact = patient.getMedications().stream()
-                .filter(m -> m.getDrugName().toLowerCase().contains(lower))
-                .findFirst();
-        return exact;
+        return MedicationValidator.findPatientMedication(patient.getMedications(), drug);
+    }
+
+    /**
+     * Shuts down the speech adapter and releases any active microphone subprocess.
+     */
+    public void shutdown() {
+        if (recordTimer != null) {
+            recordTimer.stop();
+        }
+        speechAdapter.shutdown();
     }
 
     private String capitalize(String s) {

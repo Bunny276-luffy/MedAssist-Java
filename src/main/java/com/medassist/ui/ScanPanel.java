@@ -4,7 +4,9 @@ import com.medassist.exception.OCRFailureException;
 import com.medassist.model.Medication;
 import com.medassist.model.Patient;
 import com.medassist.model.Prescription;
+import com.medassist.service.MedicationValidator;
 import com.medassist.service.OCRService;
+import com.medassist.util.AppConstants;
 import com.medassist.util.FileStorageUtil;
 
 import javax.swing.*;
@@ -15,6 +17,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalTime;
+import java.util.List;
 import javax.imageio.ImageIO;
 
 /**
@@ -35,6 +38,7 @@ public class ScanPanel extends JPanel {
 
     private final Patient patient;
     private final OCRService ocrService;
+    private final MedicationValidator validator;
 
     // ---- Result Fields ----
     private JTextField drugNameField;
@@ -46,8 +50,8 @@ public class ScanPanel extends JPanel {
     private JButton chooseImageBtn;
     private JButton confirmAddBtn;
     private JProgressBar progressBar;
-    private JLabel imagePreviewLabel;  // NEW: image thumbnail
-    private File   lastImageFile;      // NEW: keep reference for preview
+    private JLabel imagePreviewLabel;
+    private File   lastImageFile;
 
     /** Holds the most recently extracted prescription. */
     private Prescription currentPrescription;
@@ -61,6 +65,9 @@ public class ScanPanel extends JPanel {
     public ScanPanel(Patient patient, OCRService ocrService) {
         this.patient = patient;
         this.ocrService = ocrService;
+        this.validator = MedicationValidator.getInstance();
+        // Initialize validator (loads reference datasets)
+        this.validator.initialize();
         initComponents();
     }
 
@@ -72,12 +79,24 @@ public class ScanPanel extends JPanel {
         setBackground(new Color(18, 18, 30));
         setBorder(new EmptyBorder(15, 15, 15, 15));
 
-        // ---- Header ----
+        // ---- Header with disclaimer ----
+        JPanel headerPanel = new JPanel(new BorderLayout(0, 8));
+        headerPanel.setOpaque(false);
+
         JLabel header = new JLabel("🔬  Scan Prescription (OCR)");
         header.setFont(new Font("Segoe UI", Font.BOLD, 20));
         header.setForeground(new Color(130, 200, 255));
-        header.setBorder(new EmptyBorder(0, 0, 10, 0));
-        add(header, BorderLayout.NORTH);
+        header.setBorder(new EmptyBorder(0, 0, 4, 0));
+
+        // Non-clinical disclaimer
+        JLabel disclaimer = new JLabel(AppConstants.NON_CLINICAL_DISCLAIMER);
+        disclaimer.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        disclaimer.setForeground(new Color(255, 180, 80));
+        disclaimer.setBorder(new EmptyBorder(0, 0, 4, 0));
+
+        headerPanel.add(header, BorderLayout.NORTH);
+        headerPanel.add(disclaimer, BorderLayout.SOUTH);
+        add(headerPanel, BorderLayout.NORTH);
 
         // ---- Center: control + results ----
         JPanel centerPanel = new JPanel(new BorderLayout(12, 12));
@@ -85,7 +104,6 @@ public class ScanPanel extends JPanel {
 
         centerPanel.add(createControlPanel(), BorderLayout.NORTH);
 
-        // NEW: image preview + results stacked vertically
         JPanel previewAndResults = new JPanel(new BorderLayout(0, 10));
         previewAndResults.setBackground(new Color(18, 18, 30));
         previewAndResults.add(createPreviewPanel(),  BorderLayout.NORTH);
@@ -115,6 +133,10 @@ public class ScanPanel extends JPanel {
         chooseImageBtn.setName("btnChooseImage");
         chooseImageBtn.addActionListener(e -> onChooseImage());
 
+        // Manual entry button
+        JButton manualEntryBtn = createStyledButton("✏️  Enter Manually", new Color(80, 80, 120));
+        manualEntryBtn.addActionListener(e -> onManualEntry());
+
         progressBar = new JProgressBar();
         progressBar.setIndeterminate(false);
         progressBar.setVisible(false);
@@ -125,8 +147,22 @@ public class ScanPanel extends JPanel {
 
         panel.add(instrLabel);
         panel.add(chooseImageBtn);
+        panel.add(manualEntryBtn);
         panel.add(progressBar);
         return panel;
+    }
+
+    /**
+     * Handles manual entry button - navigates to Medications tab.
+     */
+    private void onManualEntry() {
+        // Find MainFrame and switch to Medications tab
+        Window window = SwingUtilities.getWindowAncestor(this);
+        if (window instanceof MainFrame mainFrame) {
+            mainFrame.switchToMedicationsTab();
+            statusLabel.setForeground(new Color(100, 220, 140));
+            statusLabel.setText("📝 Switched to Medications tab for manual entry.");
+        }
     }
 
     /**
@@ -170,6 +206,19 @@ public class ScanPanel extends JPanel {
         durationField  = createResultField("Duration",    panel, 3);
         confidenceField = createResultField("Confidence", panel, 4);
         confidenceField.setEditable(false);
+
+        // Add validation info panel
+        GridBagConstraints infoC = new GridBagConstraints();
+        infoC.gridx = 0; infoC.gridy = 5;
+        infoC.gridwidth = 2;
+        infoC.fill = GridBagConstraints.HORIZONTAL;
+        infoC.insets = new Insets(8, 10, 6, 10);
+
+        JLabel infoLabel = new JLabel("ℹ  Drug names are validated against offline reference database. " +
+                "⚠ warnings indicate uncertain matches requiring confirmation.");
+        infoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        infoLabel.setForeground(new Color(130, 200, 255));
+        panel.add(infoLabel, infoC);
 
         return panel;
     }
@@ -278,11 +327,26 @@ public class ScanPanel extends JPanel {
                     statusLabel.setForeground(new Color(100, 220, 140));
                     statusLabel.setText("✅ OCR complete. Review fields and confirm.");
                 } catch (Exception ex) {
-                    String msg = ex.getCause() instanceof OCRFailureException
-                            ? ex.getCause().getMessage()
-                            : ex.getMessage();
+                    Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
+                    String msg = cause.getMessage() != null ? cause.getMessage() : cause.getClass().getSimpleName();
                     statusLabel.setForeground(new Color(220, 80, 80));
-                    statusLabel.setText("❌ OCR failed: " + msg);
+                    statusLabel.setText("❌ Damaged / unreadable label — manual verification required.");
+                    confirmAddBtn.setEnabled(false);
+
+                    JTextArea area = new JTextArea(msg);
+                    area.setWrapStyleWord(true);
+                    area.setLineWrap(true);
+                    area.setEditable(false);
+                    area.setBackground(new Color(35, 35, 55));
+                    area.setForeground(Color.WHITE);
+                    area.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+                    area.setBorder(new EmptyBorder(8, 10, 8, 10));
+                    JScrollPane scroll = new JScrollPane(area);
+                    scroll.setPreferredSize(new Dimension(460, 140));
+                    JOptionPane.showMessageDialog(ScanPanel.this,
+                            scroll,
+                            "⚠  OCR Failed / Damaged Label Warning",
+                            JOptionPane.WARNING_MESSAGE);
                 }
             }
         };
@@ -291,30 +355,147 @@ public class ScanPanel extends JPanel {
 
     /**
      * Handles the 'Confirm & Add' button click.
-     * Reads the (possibly edited) fields and adds a new {@link Medication} to the patient.
+     * Performs explicit two-step confirmation: first confirms the OCR-extracted fields,
+     * then runs MedicationValidator checks (exact match, duplicate medication,
+     * interaction warnings, LASA warnings) before adding to the patient's schedule.
      */
     private void onConfirmAdd() {
-        try {
-            String name  = drugNameField.getText().trim();
-            String dose  = dosageField.getText().trim();
-            String freq  = frequencyField.getText().trim();
+        String name  = drugNameField.getText().trim();
+        String dose  = dosageField.getText().trim();
+        String freq  = frequencyField.getText().trim();
 
-            if (name.isEmpty() || dose.isEmpty() || freq.isEmpty()) {
-                JOptionPane.showMessageDialog(this,
-                        "Drug Name, Dosage, and Frequency are required.",
-                        "Incomplete Fields", JOptionPane.WARNING_MESSAGE);
+        if (name.isEmpty() || dose.isEmpty() || freq.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Drug Name, Dosage, and Frequency are required.",
+                    "Incomplete Fields", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // ── Step 1: Run MedicationValidator validation ──
+        MedicationValidator.ValidationResult validation = validator.validateDrugName(name);
+
+        if (!validation.hasMatch()) {
+            JOptionPane.showMessageDialog(this,
+                    "⚠  Medication \"" + name + "\" not found in offline reference database.\n"
+                    + validation.getMessage() + "\n\n"
+                    + "Please verify the drug name or enter details manually.",
+                    "Unverified Medication", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String canonicalName = validation.getPrimaryMatch().getGenericName();
+        boolean isExact = validation.getMatchType() == MedicationValidator.ValidationResult.MatchType.EXACT;
+
+        // ── Step 2: Confirmation for fuzzy/similar matches ──
+        if (!isExact) {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "⚠  Did you mean \"" + canonicalName + "\" instead of \"" + name + "\"?\n"
+                    + "Match type: " + validation.getMatchType() + "\n"
+                    + "Confidence: " + String.format("%.0f%%", validation.getConfidence() * 100) + "\n\n"
+                    + "Proceed with \"" + canonicalName + "\"?",
+                    "Confirm Medication Name",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (confirm != JOptionPane.YES_OPTION) {
+                statusLabel.setForeground(new Color(220, 160, 80));
+                statusLabel.setText("⚠  Confirmation cancelled — please edit the drug name.");
                 return;
             }
+        }
 
-            // Default to current time + 1 hour if the user hasn't specified a time
+        // Strip any inline "[⚠ ...]" annotation added by OCRService for display before validating
+        String cleanDose = dose.replaceAll("\\s*\\[⚠.*?\\]", "").trim();
+        if (cleanDose.isEmpty()) {
+            cleanDose = dose;
+        }
+
+        // ── Step 3: Duplicate-medication check (canonical + formulation aware) ──
+        if (validator.isDuplicateInPatientList(canonicalName, patient.getMedications())) {
+            JOptionPane.showMessageDialog(this,
+                    "⚠  \"" + canonicalName + "\" is already in your medication list.\n"
+                    + "Use the Medications tab to update its schedule instead.",
+                    "Duplicate Medication", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // ── Step 4: Dosage, Interaction, Duplicate-Therapy, and LASA warnings ──
+        List<String> existingNames = patient.getMedications().stream()
+                .map(Medication::getDrugName).toList();
+        StringBuilder warningMsg = new StringBuilder();
+
+        MedicationValidator.DosageValidationResult dosageVal =
+                validator.validateDosage(canonicalName, cleanDose);
+        if (!dosageVal.isValid()) {
+            warningMsg.append("⚠  Dosage warning: ").append(dosageVal.message()).append("\n\n");
+        }
+
+        List<MedicationValidator.InteractionWarning> interactions =
+                validator.checkInteractions(canonicalName, existingNames);
+        if (!interactions.isEmpty()) {
+            warningMsg.append("⚠  Interaction warning(s) for ").append(canonicalName).append(":\n");
+            for (MedicationValidator.InteractionWarning iw : interactions) {
+                warningMsg.append("  • [").append(iw.severity()).append("] with ")
+                        .append(iw.drugB()).append(": ")
+                        .append(iw.clinicalEffect()).append(" — ").append(iw.management()).append("\n");
+            }
+            warningMsg.append("\nConsult your healthcare professional before proceeding.\n\n");
+        }
+
+        List<MedicationValidator.DuplicateTherapyWarning> dupTherapies =
+                validator.checkDuplicateTherapy(canonicalName, existingNames);
+        if (!dupTherapies.isEmpty()) {
+            warningMsg.append("⚠  Duplicate-therapy warning(s):\n");
+            for (MedicationValidator.DuplicateTherapyWarning dw : dupTherapies) {
+                warningMsg.append("  • [").append(dw.severity()).append("] ")
+                        .append(dw.category()).append(" (with ").append(dw.existingDrug()).append("): ")
+                        .append(dw.warning()).append("\n");
+            }
+            warningMsg.append("\n");
+        }
+
+        List<MedicationValidator.LasaWarning> lasaWarnings =
+                validator.checkLasaWarnings(canonicalName);
+        if (!lasaWarnings.isEmpty()) {
+            warningMsg.append("⚠  Look-Alike/Sound-Alike (LASA) warning(s):\n");
+            for (MedicationValidator.LasaWarning lw : lasaWarnings) {
+                String counterparts = lw.getPair() == null ? "" :
+                        lw.getPair().stream()
+                                .filter(p -> p != null && !p.equalsIgnoreCase(canonicalName))
+                                .distinct()
+                                .reduce((a, b) -> a + " / " + b)
+                                .orElse("");
+                warningMsg.append("  • [").append(lw.getSeverity()).append("] ")
+                        .append(canonicalName).append(" vs ").append(counterparts)
+                        .append(" — ").append(lw.getRisk()).append("\n");
+            }
+            warningMsg.append("Please verify the physical label before taking.\n\n");
+        }
+
+        // ── Step 5: Final two-step confirmation with all warnings ──
+        String confirmMessage = warningMsg.toString()
+                + "Add \"" + canonicalName + "\" (" + cleanDose + ", " + freq
+                + ") to the schedule?\nThis will save to patient records.";
+
+        int finalConfirm = JOptionPane.showConfirmDialog(this,
+                confirmMessage,
+                "Final Confirmation — Add Medication",
+                JOptionPane.YES_NO_OPTION,
+                warningMsg.isEmpty() ? JOptionPane.QUESTION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+        if (finalConfirm != JOptionPane.YES_OPTION) {
+            statusLabel.setForeground(new Color(220, 160, 80));
+            statusLabel.setText("⚠  Add cancelled by user.");
+            return;
+        }
+
+        // ── Add the medication ──
+        try {
             LocalTime scheduleTime = LocalTime.now().plusHours(1).withSecond(0).withNano(0);
 
-            Medication med = new Medication(name, dose, freq, scheduleTime, false);
+            Medication med = new Medication(canonicalName, cleanDose, freq, scheduleTime, false);
             patient.addMedication(med);
             FileStorageUtil.savePatient(patient);
 
             statusLabel.setForeground(new Color(100, 220, 140));
-            statusLabel.setText("✅ " + name + " added to schedule at "
+            statusLabel.setText("✅ " + canonicalName + " added to schedule at "
                     + scheduleTime + ".");
             confirmAddBtn.setEnabled(false);
 

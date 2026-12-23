@@ -29,8 +29,8 @@ public final class AppConstants {
     /** Directory under the user's home folder where all MedAssist data files are stored. */
     public static final String DATA_DIR = System.getProperty("user.home") + "/MedAssist/data/";
 
-    /** Full path to the serialized patient record file. */
-    public static final String PATIENT_FILE_PATH = DATA_DIR + "patient.ser";
+    /** Full path to the patient data JSON file. */
+    public static final String PATIENT_FILE_PATH = DATA_DIR + "patient_data.json";
 
     /** Full path to the dose log text file. */
     public static final String DOSE_LOG_FILE_PATH = DATA_DIR + "dose_log.txt";
@@ -59,20 +59,62 @@ public final class AppConstants {
     public static final int INACTIVE_DELAY_MINUTES = 2;
 
     // -------------------------------------------------------------------------
-    // Email Configuration Placeholders
+    // Email Configuration (from environment variables)
     // -------------------------------------------------------------------------
 
-    /** SMTP host for outgoing escalation emails. */
-    public static final String SMTP_HOST = "smtp.gmail.com";
+    /**
+     * SMTP host for outgoing escalation emails.
+     * Reads from {@code MEDASSIST_SMTP_HOST} env var, defaults to {@code smtp.gmail.com}.
+     * See {@code .env.example} for expected values.
+     */
+    public static final String SMTP_HOST = getEnvOrDefault("MEDASSIST_SMTP_HOST", "smtp.gmail.com");
 
-    /** SMTP port for TLS-based mail submission. */
-    public static final int SMTP_PORT = 587;
+    /**
+     * SMTP port for TLS-based mail submission.
+     * Reads from {@code MEDASSIST_SMTP_PORT} env var, defaults to {@code 587}.
+     */
+    public static final int SMTP_PORT = parsePortOrDefault("MEDASSIST_SMTP_PORT", 587);
 
-    /** Sender email address (must be configured before production use). */
-    public static final String SENDER_EMAIL = "medassist.alerts@gmail.com";
+    /**
+     * Sender email address.
+     * Reads from {@code MEDASSIST_SENDER_EMAIL} env var. Never hardcoded.
+     */
+    public static final String SENDER_EMAIL = getEnvOrDefault("MEDASSIST_SENDER_EMAIL", "");
 
-    /** Sender email password / app-specific password. */
-    public static final String SENDER_PASSWORD = "your_app_password_here";
+    /**
+     * Sender email password / app-specific password.
+     * Reads from {@code MEDASSIST_SENDER_PASSWORD} env var. Never hardcoded.
+     */
+    public static final String SENDER_PASSWORD = getEnvOrDefault("MEDASSIST_SENDER_PASSWORD", "");
+
+    /**
+     * Optional Tesseract OCR tessdata directory path.
+     * Reads from {@code MEDASSIST_TESSDATA_PATH} env var, defaults to {@code ./tessdata}.
+     */
+    public static final String TESSDATA_PATH = getEnvOrDefault("MEDASSIST_TESSDATA_PATH", "./tessdata");
+
+    /** Persistent non-clinical educational prototype disclaimer. */
+    public static final String NON_CLINICAL_DISCLAIMER =
+            "⚠  EDUCATIONAL/RESEARCH PROTOTYPE ONLY — NOT FOR CLINICAL USE. "
+                    + "Always verify medications with a licensed healthcare professional.";
+
+    private static String getEnvOrDefault(String name, String defaultValue) {
+        String value = System.getenv(name);
+        return (value != null && !value.isBlank()) ? value.trim() : defaultValue;
+    }
+
+    private static int parsePortOrDefault(String name, int defaultPort) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            return defaultPort;
+        }
+        try {
+            int port = Integer.parseInt(value.trim());
+            return (port >= 1 && port <= 65535) ? port : defaultPort;
+        } catch (NumberFormatException e) {
+            return defaultPort;
+        }
+    }
 
     // -------------------------------------------------------------------------
     // UI Constants

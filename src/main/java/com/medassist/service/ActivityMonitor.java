@@ -14,6 +14,10 @@ import java.time.LocalTime;
  * <p>A time-of-day guard is also applied: between 22:00 and 06:00 the patient is
  * always treated as inactive (sleep hours), regardless of mouse movement.</p>
  *
+ * <p><b>Deterministic Fallback:</b> In headless environments or when mouse detection
+ * fails, returns {@code true} during waking hours (06:00-22:00) and {@code false}
+ * during sleep hours (22:00-06:00) — no randomness, ensuring test reproducibility.</p>
+ *
  * <p>This class is stateless and cannot be instantiated.</p>
  *
  * @author MedAssist Team
@@ -45,8 +49,9 @@ public final class ActivityMonitor {
      *   <li><b>Mouse-idle check</b>: takes an initial cursor reading, sleeps for
      *       {@value #POLL_INTERVAL_MS} ms, then takes a second reading.
      *       If the cursor coordinates are identical, the patient is considered inactive.</li>
-     *   <li><b>Fallback</b>: if {@link MouseInfo#getPointerInfo()} returns {@code null}
-     *       (headless environment), falls back to a 70 % probability heuristic.</li>
+     *   <li><b>Deterministic fallback</b>: if {@link MouseInfo#getPointerInfo()} returns {@code null}
+     *       (headless environment), returns {@code true} during waking hours (06:00-22:00)
+     *       and {@code false} during sleep hours (22:00-06:00) — no randomness.</li>
      * </ol>
      * </p>
      *
@@ -66,8 +71,8 @@ public final class ActivityMonitor {
         try {
             java.awt.PointerInfo pi1 = MouseInfo.getPointerInfo();
             if (pi1 == null) {
-                // Headless environment — fall back to probabilistic check
-                return probabilisticFallback(hour);
+                // Headless environment — deterministic fallback: active during waking hours
+                return deterministicFallback(hour);
             }
 
             Point pos1 = pi1.getLocation();
@@ -78,7 +83,7 @@ public final class ActivityMonitor {
 
             java.awt.PointerInfo pi2 = MouseInfo.getPointerInfo();
             if (pi2 == null) {
-                return probabilisticFallback(hour);
+                return deterministicFallback(hour);
             }
 
             Point pos2 = pi2.getLocation();
@@ -94,22 +99,30 @@ public final class ActivityMonitor {
             return true;
         } catch (Exception e) {
             System.err.println("[ActivityMonitor] Mouse detection error: " + e.getMessage()
-                    + " — using fallback.");
-            return probabilisticFallback(hour);
+                    + " — using deterministic fallback.");
+            return deterministicFallback(hour);
         }
     }
 
     /**
-     * Probabilistic fallback used when mouse detection is unavailable.
-     * Returns {@code true} with 70 % probability during waking hours.
-     *
-     * @param hour current hour of day
-     * @return {@code true} if randomly determined to be active
+     * Returns {@code true} if the given hour falls within sleep hours (22:00–05:59).
      */
-    private static boolean probabilisticFallback(int hour) {
-        boolean active = Math.random() < 0.70;
-        System.out.println("[ActivityMonitor] Fallback — patient active=" + active
-                + " (probabilistic, hour=" + hour + ").");
+    public static boolean isSleepHour(int hour) {
+        return hour >= 22 || hour < 6;
+    }
+
+    /**
+     * Deterministic fallback used when mouse detection is unavailable.
+     * Returns {@code true} during waking hours (06:00-22:00), {@code false} during sleep hours.
+     * No randomness - ensures test reproducibility and predictable behavior in CI/headless.
+     *
+     * @param hour current hour of day (0-23)
+     * @return {@code true} if within waking hours
+     */
+    public static boolean deterministicFallback(int hour) {
+        boolean active = !isSleepHour(hour);
+        System.out.println("[ActivityMonitor] Deterministic fallback — patient active=" + active
+                + " (waking hours: 06-22, current hour=" + hour + ").");
         return active;
     }
 }

@@ -1,0 +1,1173 @@
+{
+  "version": "1.0",
+  "description": "Offline medication reference dataset for MedAssist - educational/research prototype only",
+  "disclaimer": "NOT FOR CLINICAL USE. This dataset is for educational/research prototype purposes only. Always consult a healthcare professional for medical decisions.",
+  "lastUpdated": "2026-12-23",
+  "medications": [
+    {
+      "genericName": "Metformin",
+      "brandNames": ["Glycomet", "Glucophage", "Metformin SR", "Metformin XR", "Riomet", "Fortamet"],
+      "standardStrengths": ["250mg", "500mg", "750mg", "850mg", "1000mg"],
+      "commonDosageRange": "500mg-2000mg daily in divided doses",
+      "mealTiming": "after_food",
+      "drugClass": "Biguanide (Antidiabetic)",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Metoprolol", "Glipizide", "Glyburide"],
+      "phoneticAliases": {
+        "english": ["met-for-min", "met-form-in"],
+        "hindi": ["मेटफॉर्मिन", "मेटफोरमिन"],
+        "telugu": ["మెట్‌ఫార్మిన్", "మెట్‌ఫార్మిన్"]
+      },
+      "criticalWarnings": [
+        "Lactic acidosis risk in renal impairment",
+        "Contraindicated in severe renal dysfunction (eGFR <30)",
+        "Hold before contrast procedures"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Renal function", "Vitamin B12 levels"]
+    },
+    {
+      "genericName": "Amlodipine",
+      "brandNames": ["Stamlo", "Norvasc", "Amlodipine Besylate", "Amlopres", "Amlo"],
+      "standardStrengths": ["2.5mg", "5mg", "10mg"],
+      "commonDosageRange": "2.5mg-10mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Calcium Channel Blocker",
+      "therapeuticCategory": "Hypertension / Angina",
+      "lasaWarnings": ["Amloride", "Amiodarone", "Amiloride"],
+      "phoneticAliases": {
+        "english": ["am-lo-di-peen", "am-lo-dip-een"],
+        "hindi": ["एमलोडिपाइन", "एमलोडिपीन"],
+        "telugu": ["అమ్లోడిపిన్", "అమ్లోడిపిన్"]
+      },
+      "criticalWarnings": [
+        "Peripheral edema common",
+        "Avoid grapefruit juice",
+        "Caution in severe aortic stenosis"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Blood pressure", "Edema"]
+    },
+    {
+      "genericName": "Atorvastatin",
+      "brandNames": ["Lipitor", "Atorva", "Atorlip", "Storvas", "Tortiva"],
+      "standardStrengths": ["5mg", "10mg", "20mg", "40mg", "80mg"],
+      "commonDosageRange": "10mg-80mg once daily at bedtime",
+      "mealTiming": "anytime",
+      "drugClass": "HMG-CoA Reductase Inhibitor (Statin)",
+      "therapeuticCategory": "Dyslipidemia / Cardiovascular prevention",
+      "lasaWarnings": ["Atorva", "Atorlip", "Rosuvastatin", "Simvastatin"],
+      "phoneticAliases": {
+        "english": ["a-tor-va-stat-in", "a-tor-vuh-stat-in"],
+        "hindi": ["एटोरवास्टेटिन", "एटोरवास्टैटिन"],
+        "telugu": ["అటోర్వాస్టాటిన్", "అటోర్వాస్టాటిన్"]
+      },
+      "criticalWarnings": [
+        "Liver function monitoring required",
+        "Rhabdomyolysis risk (esp. with interacting drugs)",
+        "Avoid in pregnancy and breastfeeding"
+      ],
+      "pregnancyCategory": "X",
+      "requiresMonitoring": ["Liver enzymes", "CK levels if myalgia", "Lipid profile"]
+    },
+    {
+      "genericName": "Telmisartan",
+      "brandNames": ["Telma", "Micardis", "Telmisartan", "Telminorm", "Telsartan"],
+      "standardStrengths": ["20mg", "40mg", "80mg"],
+      "commonDosageRange": "40mg-80mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Angiotensin II Receptor Blocker (ARB)",
+      "therapeuticCategory": "Hypertension / Cardiovascular protection",
+      "lasaWarnings": ["Telmisartan-HCTZ", "Valsartan", "Olmesartan", "Losartan"],
+      "phoneticAliases": {
+        "english": ["tel-mi-sar-tan", "tel-mih-sar-tan"],
+        "hindi": ["टेल्मीसार्टन", "टेल्मीसार्टन"],
+        "telugu": ["టెల్మీసార్టాన్", "టెల్మీసార్టాన్"]
+      },
+      "criticalWarnings": [
+        "Contraindicated in pregnancy",
+        "Hyperkalemia risk with K-sparing diuretics",
+        "Renal function monitoring required"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Renal function", "Potassium", "Blood pressure"]
+    },
+    {
+      "genericName": "Pantoprazole",
+      "brandNames": ["Pan-40", "Pantocid", "Protonix", "Pantop", "Pantodac"],
+      "standardStrengths": ["20mg", "40mg"],
+      "commonDosageRange": "40mg once daily before breakfast",
+      "mealTiming": "before_food",
+      "drugClass": "Proton Pump Inhibitor",
+      "therapeuticCategory": "GERD / Peptic ulcer / Acid-related disorders",
+      "lasaWarnings": ["Pantoprazole sodium", "Pantosec", "Rabeprazole", "Omeprazole"],
+      "phoneticAliases": {
+        "english": ["pan-tow-pra-zole", "pan-toe-pra-zole"],
+        "hindi": ["पैंटोप्राज़ोल", "पैंटोप्राज़ोल"],
+        "telugu": ["ప్యాంటోప్రazole", "ప్యాంటోప్రazole"]
+      },
+      "criticalWarnings": [
+        "Long-term use: B12 deficiency, hypomagnesemia, fracture risk",
+        "C. difficile infection risk",
+        "Interacts with clopidogrel activation"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Magnesium (long-term)", "B12 (long-term)"]
+    },
+    {
+      "genericName": "Glimepiride",
+      "brandNames": ["Amaryl", "Glimepiride", "Glyree", "Gliminorm", "Zoryl"],
+      "standardStrengths": ["1mg", "2mg", "3mg", "4mg"],
+      "commonDosageRange": "1mg-4mg once daily with breakfast",
+      "mealTiming": "before_food",
+      "drugClass": "Sulfonylurea",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Glipizide", "Glyburide", "Gliclazide", "Glimepiride-MF"],
+      "phoneticAliases": {
+        "english": ["gli-mep-i-ride", "gly-mep-i-ride"],
+        "hindi": ["ग्लिमेपिराइड", "ग्लिमेपिराईड"],
+        "telugu": ["గ్లిమెపిరైడ్", "గ్లిమెపిరైడ్"]
+      },
+      "criticalWarnings": [
+        "Hypoglycemia risk (esp. elderly, renal impairment)",
+        "Weight gain common",
+        "Avoid skipping meals"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Blood glucose", "HbA1c", "Weight"]
+    },
+    {
+      "genericName": "Aspirin",
+      "brandNames": ["Ecosprin", "Aspirin", "Disprin", "Loprin", "Asapin"],
+      "standardStrengths": ["75mg", "100mg", "150mg", "300mg", "325mg"],
+      "commonDosageRange": "75mg-150mg once daily for cardioprotection",
+      "mealTiming": "after_food",
+      "drugClass": "Antiplatelet (COX inhibitor)",
+      "therapeuticCategory": "Cardiovascular prevention / Pain / Anti-inflammatory",
+      "lasaWarnings": ["Asasantin", "Aspirin-Dipyridamole", "Clopidogrel"],
+      "phoneticAliases": {
+        "english": ["as-pir-in", "as-prin"],
+        "hindi": ["एस्पिरिन", "एस्प्रिन"],
+        "telugu": ["అస్పిరిన్", "అస్పిరిన్"]
+      },
+      "criticalWarnings": [
+        "GI bleeding risk - take with food",
+        "Contraindicated in active bleeding, peptic ulcer",
+        "Reye's syndrome in children with viral illness"
+      ],
+      "pregnancyCategory": "C/D (3rd trimester)",
+      "requiresMonitoring": ["Signs of bleeding", "Stool color"]
+    },
+    {
+      "genericName": "Paracetamol",
+      "brandNames": ["Dolo-650", "Crocin", "Calpol", "Pacimol", "T-98", "P-500"],
+      "standardStrengths": ["500mg", "650mg", "1000mg"],
+      "commonDosageRange": "500mg-1000mg every 4-6 hours (max 4g/day)",
+      "mealTiming": "after_food",
+      "drugClass": "Analgesic / Antipyretic",
+      "therapeuticCategory": "Pain / Fever",
+      "lasaWarnings": ["Paracetamol-Codeine", "Paracetamol-Tramadol", "Acetaminophen"],
+      "phoneticAliases": {
+        "english": ["para-see-ta-mol", "pa-ra-set-a-mol"],
+        "hindi": ["पैरासिटामोल", "पैरासिटामॉल"],
+        "telugu": ["పారాసిటమాల్", "పారాసిటమాల్"]
+      },
+      "criticalWarnings": [
+        "HEPATOTOXICITY at >4g/day or with alcohol",
+        "Hidden in many combination products",
+        "Max 4g/day (8 x 500mg tablets)"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Daily total dose", "Alcohol use"]
+    },
+    {
+      "genericName": "Levothyroxine",
+      "brandNames": ["Thyronorm", "Eltroxin", "Thyrox", "Levothyrox", "Thyrofit"],
+      "standardStrengths": ["25mcg", "50mcg", "75mcg", "88mcg", "100mcg", "125mcg", "150mcg", "175mcg", "200mcg"],
+      "commonDosageRange": "25mcg-200mcg once daily on empty stomach",
+      "mealTiming": "before_food",
+      "drugClass": "Thyroid Hormone Replacement",
+      "therapeuticCategory": "Hypothyroidism",
+      "lasaWarnings": ["Liothyronine", "Levothyroxine sodium", "Thyroxine"],
+      "phoneticAliases": {
+        "english": ["lee-vo-thy-rox-een", "lev-o-thy-rox-een"],
+        "hindi": ["लेवोथायरोक्सिन", "लेवोथायरॉक्सिन"],
+        "telugu": ["లెవోథైరోక్సిన్", "లెవోథైరాక్సిన్"]
+      },
+      "criticalWarnings": [
+        "Take 30-60 min before breakfast with water only",
+        "Narrow therapeutic index - small dose changes matter",
+        "Many drug interactions (Ca, Fe, PPIs, statins)"
+      ],
+      "pregnancyCategory": "A",
+      "requiresMonitoring": ["TSH every 6-8 weeks until stable", "Free T4"]
+    },
+    {
+      "genericName": "Clopidogrel",
+      "brandNames": ["Plavix", "Clopilet", "Clopidogrel", "Clopivas", "Deplatt"],
+      "standardStrengths": ["75mg", "300mg (loading)"],
+      "commonDosageRange": "75mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Antiplatelet (P2Y12 inhibitor)",
+      "therapeuticCategory": "ACS / Stent / Stroke prevention",
+      "lasaWarnings": ["Clopidogrel-Aspirin", "Ticagrelor", "Prasugrel"],
+      "phoneticAliases": {
+        "english": ["klo-pid-oh-grel", "klo-pid-og-rel"],
+        "hindi": ["क्लोपिडोग्रेल", "क्लोपिडोग्रेल"],
+        "telugu": ["క్లోపిడోగ్రెల్", "క్లోపిడోగ్రెల్"]
+      },
+      "criticalWarnings": [
+        "Bleeding risk - do not stop without cardiologist advice",
+        "Genetic variation (CYP2C19) affects activation",
+        "PPI interaction reduces efficacy (avoid omeprazole)"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Signs of bleeding", "Platelet count (rarely)"]
+    },
+    {
+      "genericName": "Losartan",
+      "brandNames": ["Losar", "Cozaar", "Losartan", "Losatan", "Reasartan"],
+      "standardStrengths": ["25mg", "50mg", "100mg"],
+      "commonDosageRange": "50mg-100mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Angiotensin II Receptor Blocker (ARB)",
+      "therapeuticCategory": "Hypertension / Diabetic nephropathy",
+      "lasaWarnings": ["Valsartan", "Olmesartan", "Telmisartan", "Candesartan"],
+      "phoneticAliases": {
+        "english": ["lo-sar-tan", "lo-sar-tan"],
+        "hindi": ["लोसरटैन", "लोसरटैन"],
+        "telugu": ["లోసార్టాన్", "లోసార్టాన్"]
+      },
+      "criticalWarnings": [
+        "Contraindicated in pregnancy",
+        "Hyperkalemia risk",
+        "First-dose hypotension possible"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Renal function", "Potassium", "Blood pressure"]
+    },
+    {
+      "genericName": "Omeprazole",
+      "brandNames": ["Omez", "Prilosec", "Omeprazole", "Ocid", "Lomac"],
+      "standardStrengths": ["10mg", "20mg", "40mg"],
+      "commonDosageRange": "20mg-40mg once daily before breakfast",
+      "mealTiming": "before_food",
+      "drugClass": "Proton Pump Inhibitor",
+      "therapeuticCategory": "GERD / Peptic ulcer / H. pylori eradication",
+      "lasaWarnings": ["Esomeprazole", "Pantoprazole", "Rabeprazole", "Lansoprazole"],
+      "phoneticAliases": {
+        "english": ["o-mep-ra-zole", "oh-mep-ra-zole"],
+        "hindi": ["ओमेप्राज़ोल", "ओमेप्राजोल"],
+        "telugu": ["ఒమెప్రాజోల్", "ఒమెప్రాజోల్"]
+      },
+      "criticalWarnings": [
+        "Reduces clopidogrel activation - avoid combination",
+        "Long-term: B12 deficiency, fractures, hypomagnesemia",
+        "CYP2C19 interactions"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Magnesium (long-term)", "B12 (long-term)"]
+    },
+    {
+      "genericName": "Azithromycin",
+      "brandNames": ["Azithral", "Zithromax", "Azee", "Azithromycin", "Zedocef"],
+      "standardStrengths": ["250mg", "500mg", "1g"],
+      "commonDosageRange": "500mg day 1, then 250mg daily x 4 days (or 500mg x 3 days)",
+      "mealTiming": "anytime",
+      "drugClass": "Macrolide Antibiotic",
+      "therapeuticCategory": "Respiratory / Skin / STI infections",
+      "lasaWarnings": ["Erythromycin", "Clarithromycin", "Azithromycin-Dihydrate"],
+      "phoneticAliases": {
+        "english": ["a-zith-ro-my-sin", "az-ith-ro-my-sin"],
+        "hindi": ["एजिथ्रोमाइसिन", "एजिथ्रोमाइसिन"],
+        "telugu": ["అజిథ్రోమైసిన్", "అజిథ్రోమైసిన్"]
+      },
+      "criticalWarnings": [
+        "QT prolongation risk - avoid with other QT drugs",
+        "Hepatotoxicity rare but serious",
+        "Take full course even if better"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["QTc if risk factors", "Liver enzymes if prolonged"]
+    },
+    {
+      "genericName": "Cetirizine",
+      "brandNames": ["Zyrtec", "Cetcip", "Cetirizine", "Alzer", "Histazine"],
+      "standardStrengths": ["5mg", "10mg"],
+      "commonDosageRange": "10mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Second-generation Antihistamine",
+      "therapeuticCategory": "Allergic rhinitis / Urticaria",
+      "lasaWarnings": ["Levocetirizine", "Fexofenadine", "Loratadine"],
+      "phoneticAliases": {
+        "english": ["se-tir-a-zeen", "set-ir-a-zeen"],
+        "hindi": ["सेटीरिज़िन", "सेटिरिजिन"],
+        "telugu": ["సెటిరిజైన్", "సెటిరిజైన్"]
+      },
+      "criticalWarnings": [
+        "May cause drowsiness in some patients",
+        "Dose adjust in renal impairment",
+        "Avoid alcohol"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Drowsiness", "Renal function if adjusted"]
+    },
+    {
+      "genericName": "Rosuvastatin",
+      "brandNames": ["Crestor", "Rosuvas", "Rozavel", "Rosulip", "Rovast"],
+      "standardStrengths": ["5mg", "10mg", "20mg", "40mg"],
+      "commonDosageRange": "5mg-40mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "HMG-CoA Reductase Inhibitor (Statin)",
+      "therapeuticCategory": "Dyslipidemia / Cardiovascular prevention",
+      "lasaWarnings": ["Atorvastatin", "Simvastatin", "Pravastatin", "Rosuvastatin-Ezetimibe"],
+      "phoneticAliases": {
+        "english": ["ros-u-va-stat-in", "roe-soo-va-stat-in"],
+        "hindi": ["रोसुवास्टेटिन", "रोसुवास्टैटिन"],
+        "telugu": ["రోసువాస్టాటిన్", "రోసువాస్టాటిన్"]
+      },
+      "criticalWarnings": [
+        "Dose adjust in severe renal impairment (max 10mg)",
+        "Rhabdomyolysis risk",
+        "Avoid in pregnancy"
+      ],
+      "pregnancyCategory": "X",
+      "requiresMonitoring": ["Liver enzymes", "CK if myalgia", "Renal function"]
+    },
+    {
+      "genericName": "Simvastatin",
+      "brandNames": ["Zocor", "Simvotin", "Simvastatin", "Simcard", "Sivastin"],
+      "standardStrengths": ["5mg", "10mg", "20mg", "40mg", "80mg"],
+      "commonDosageRange": "10mg-40mg once daily at bedtime",
+      "mealTiming": "anytime",
+      "drugClass": "HMG-CoA Reductase Inhibitor (Statin)",
+      "therapeuticCategory": "Dyslipidemia",
+      "lasaWarnings": ["Atorvastatin", "Rosuvastatin", "Pravastatin", "Simvastatin-Ezetimibe"],
+      "phoneticAliases": {
+        "english": ["sim-va-stat-in", "sim-vuh-stat-in"],
+        "hindi": ["सिम्वास्टेटिन", "सिम्वास्टैटिन"],
+        "telugu": ["సింవాస్టాటిన్", "సింవాస్టాటిన్"]
+      },
+      "criticalWarnings": [
+        "High CYP3A4 interaction risk (avoid clarithromycin, azoles, grapefruit)",
+        "80mg dose: increased myopathy risk",
+        "Avoid in pregnancy"
+      ],
+      "pregnancyCategory": "X",
+      "requiresMonitoring": ["Liver enzymes", "CK if myalgia"]
+    },
+    {
+      "genericName": "Ramipril",
+      "brandNames": ["Cardace", "Ramistar", "Ramipril", "Hopace", "Ramipres"],
+      "standardStrengths": ["1.25mg", "2.5mg", "5mg", "10mg"],
+      "commonDosageRange": "2.5mg-10mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "ACE Inhibitor",
+      "therapeuticCategory": "Hypertension / Heart failure / Post-MI",
+      "lasaWarnings": ["Perindopril", "Enalapril", "Lisinopril", "Ramipril-HCTZ"],
+      "phoneticAliases": {
+        "english": ["ram-i-pril", "ram-ih-pril"],
+        "hindi": ["रामिप्रिल", "रामिप्रिल"],
+        "telugu": ["రామిప్రిల్", "రామిప్రిల్"]
+      },
+      "criticalWarnings": [
+        "Contraindicated in pregnancy",
+        "Angioedema risk (can be delayed)",
+        "Hyperkalemia, renal impairment monitoring"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Renal function", "Potassium", "Blood pressure", "Cough"]
+    },
+    {
+      "genericName": "Hydrochlorothiazide",
+      "brandNames": ["HCTZ", "Hydrochlorothiazide", "Aquazide", "Dithiazide", "Esidrix"],
+      "standardStrengths": ["12.5mg", "25mg", "50mg"],
+      "commonDosageRange": "12.5mg-25mg once daily",
+      "mealTiming": "after_food",
+      "drugClass": "Thiazide Diuretic",
+      "therapeuticCategory": "Hypertension / Edema",
+      "lasaWarnings": ["Chlorthalidone", "Indapamide", "Hydrochlorothiazide-combinations"],
+      "phoneticAliases": {
+        "english": ["hy-dro-klor-oh-thy-a-zide", "hi-dro-klor-oh-thy-a-zide"],
+        "hindi": ["हाइड्रोक्लोरोथियाजाइड", "हाइड्रोक्लोरोथियाजाइड"],
+        "telugu": ["హైడ్రోక్లోరోథియాజైడ్", "హైడ్రోక్లోరోథియాజైడ్"]
+      },
+      "criticalWarnings": [
+        "Electrolyte imbalance (hypokalemia, hyponatremia)",
+        "Hyperuricemia/gout exacerbation",
+        "Photosensitivity"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Electrolytes", "Uric acid", "Glucose", "Renal function"]
+    },
+    {
+      "genericName": "Furosemide",
+      "brandNames": ["Lasix", "Frusemide", "Furosemide", "Lasix-40", "Diupres"],
+      "standardStrengths": ["20mg", "40mg", "80mg"],
+      "commonDosageRange": "20mg-80mg once or twice daily",
+      "mealTiming": "after_food",
+      "drugClass": "Loop Diuretic",
+      "therapeuticCategory": "Edema / Heart failure / Hypertension",
+      "lasaWarnings": ["Furosemide-Spironolactone", "Bumetanide", "Torsemide"],
+      "phoneticAliases": {
+        "english": ["fyoor-oh-se-mide", "fyur-oh-se-mide"],
+        "hindi": ["फ्यूरोसेमाइड", "फ्यूरोसेमाइड"],
+        "telugu": ["ఫ్యూరోసెమైడ్", "ఫ్యూరోసెమైడ్"]
+      },
+      "criticalWarnings": [
+        "Ototoxicity risk (rapid IV, high dose, renal failure)",
+        "Hypokalemia, metabolic alkalosis",
+        "Dehydration risk in elderly"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Electrolytes", "Renal function", "Weight", "BP", "Hearing"]
+    },
+    {
+      "genericName": "Spironolactone",
+      "brandNames": ["Aldactone", "Spironolactone", "Spirotone", "Aldactone-A", "Spironol"],
+      "standardStrengths": ["25mg", "50mg", "100mg"],
+      "commonDosageRange": "25mg-100mg once daily",
+      "mealTiming": "after_food",
+      "drugClass": "Potassium-sparing Diuretic / Aldosterone antagonist",
+      "therapeuticCategory": "Heart failure / Edema / Hyperaldosteronism / Acne",
+      "lasaWarnings": ["Eplerenone", "Spironolactone-HCTZ", "Triamterene"],
+      "phoneticAliases": {
+        "english": ["spi-ron-oh-lac-tone", "spi-ron-oh-lak-tone"],
+        "hindi": ["स्पाइरोनोलैक्टोन", "स्पाइरोनोलैक्टोन"],
+        "telugu": ["స్పిరోనোলాక్టోన్", "స్పిరోనোলాక్టోన్"]
+      },
+      "criticalWarnings": [
+        "HYPERKALEMIA - monitor K+ closely",
+        "Gynecomastia in males",
+        "Contraindicated with K+ supplements/K-sparing diuretics"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Potassium (critical)", "Renal function", "Gynecomastia"]
+    },
+    {
+      "genericName": "Metoprolol",
+      "brandNames": ["Metolar", "Betaloc", "Metoprolol", "Metolar-XR", "Metpure"],
+      "standardStrengths": ["25mg", "50mg", "100mg", "200mg (XR)"],
+      "commonDosageRange": "25mg-200mg daily (divided or XR)",
+      "mealTiming": "after_food",
+      "drugClass": "Beta-1 Selective Blocker",
+      "therapeuticCategory": "Hypertension / Angina / Heart failure / Post-MI / Arrhythmia",
+      "lasaWarnings": ["Metformin", "Metoprolol tartrate vs succinate", "Bisoprolol", "Atenolol"],
+      "phoneticAliases": {
+        "english": ["me-top-ro-lol", "met-o-prol-ol"],
+        "hindi": ["मेटोप्रोलोल", "मेटोप्रोलोल"],
+        "telugu": ["మెటోప్రొలాల్", "మెటోప్రొలాల్"]
+      },
+      "criticalWarnings": [
+        "Do NOT abruptly stop - rebound ischemia/MI risk",
+        "Bradycardia, hypotension",
+        "Mask hypoglycemia symptoms in diabetics"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Heart rate", "Blood pressure", "Blood glucose (diabetics)"]
+    },
+    {
+      "genericName": "Bisoprolol",
+      "brandNames": ["Concor", "Bisoprolol", "Bicor", "Bisoprol", "Bilocor"],
+      "standardStrengths": ["2.5mg", "5mg", "10mg"],
+      "commonDosageRange": "2.5mg-10mg once daily",
+      "mealTiming": "after_food",
+      "drugClass": "Beta-1 Selective Blocker",
+      "therapeuticCategory": "Hypertension / Heart failure / Angina",
+      "lasaWarnings": ["Metoprolol", "Atenolol", "Bisoprolol-HCTZ", "Nebivolol"],
+      "phoneticAliases": {
+        "english": ["bi-so-prol-ol", "bis-oh-prol-ol"],
+        "hindi": ["बाइसोप्रोलोल", "बाइसोप्रोलोल"],
+        "telugu": ["బిసోప్రొలాల్", "బిసోప్రొలాల్"]
+      },
+      "criticalWarnings": [
+        "Do NOT abruptly stop",
+        "Bradycardia, fatigue",
+        "Mask hypoglycemia"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Heart rate", "Blood pressure", "Symptoms of HF"]
+    },
+    {
+      "genericName": "Enalapril",
+      "brandNames": ["Envas", "Enalapril", "Enapril", "Vasotec", "Enace"],
+      "standardStrengths": ["2.5mg", "5mg", "10mg", "20mg"],
+      "commonDosageRange": "5mg-20mg daily (divided)",
+      "mealTiming": "anytime",
+      "drugClass": "ACE Inhibitor",
+      "therapeuticCategory": "Hypertension / Heart failure / Post-MI",
+      "lasaWarnings": ["Ramipril", "Lisinopril", "Perindopril", "Enalapril-HCTZ"],
+      "phoneticAliases": {
+        "english": ["en-al-a-pril", "en-al-uh-pril"],
+        "hindi": ["एनालाप्रिल", "एनालाप्रिल"],
+        "telugu": ["ఎనాలాప్రిల్", "ఎనాలాప్రిల్"]
+      },
+      "criticalWarnings": [
+        "Contraindicated in pregnancy",
+        "Angioedema",
+        "Hyperkalemia, renal impairment"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Renal function", "Potassium", "Cough", "BP"]
+    },
+    {
+      "genericName": "Lisinopril",
+      "brandNames": ["Zestril", "Lisinopril", "Listril", "Lisnopril", "Lisinop"],
+      "standardStrengths": ["2.5mg", "5mg", "10mg", "20mg"],
+      "commonDosageRange": "5mg-40mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "ACE Inhibitor",
+      "therapeuticCategory": "Hypertension / Heart failure / Post-MI / Diabetic nephropathy",
+      "lasaWarnings": ["Enalapril", "Ramipril", "Perindopril", "Lisinopril-HCTZ"],
+      "phoneticAliases": {
+        "english": ["lye-sin-oh-pril", "lis-in-oh-pril"],
+        "hindi": ["लिसिनोप्रिल", "लिसिनोप्रिल"],
+        "telugu": ["లిసినోప్రిల్", "లిసినోప్రిల్"]
+      },
+      "criticalWarnings": [
+        "Contraindicated in pregnancy",
+        "Angioedema",
+        "First-dose hypotension"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Renal function", "Potassium", "Cough", "BP"]
+    },
+    {
+      "genericName": "Carvedilol",
+      "brandNames": ["Carvedilol", "Carca", "Dilatrend", "Carved", "Cardivas"],
+      "standardStrengths": ["3.125mg", "6.25mg", "12.5mg", "25mg"],
+      "commonDosageRange": "3.125mg-25mg twice daily",
+      "mealTiming": "after_food",
+      "drugClass": "Non-selective Beta-blocker + Alpha-1 blocker",
+      "therapeuticCategory": "Heart failure / Hypertension / Post-MI",
+      "lasaWarnings": ["Labetalol", "Nebivolol", "Carvedilol-Phosphate", "Metoprolol"],
+      "phoneticAliases": {
+        "english": ["car-ved-i-lol", "kar-ved-i-lol"],
+        "hindi": ["कार्वेडिलोल", "कार्वेडिलोल"],
+        "telugu": ["కర్వెడಿಲాల్", "కర్వెడిలాల్"]
+      },
+      "criticalWarnings": [
+        "Do NOT abruptly stop",
+        "Dizziness/orthostatic hypotension (alpha-blockade)",
+        "Weight gain/fluid retention in HF"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["BP (standing)", "Heart rate", "Weight", "HF symptoms"]
+    },
+    {
+      "genericName": "Gliclazide",
+      "brandNames": ["Diamicron", "Gliclazide", "Gliclazide-MR", "Glizid", "Glycinorm"],
+      "standardStrengths": ["30mg", "40mg", "60mg", "80mg (MR)"],
+      "commonDosageRange": "40mg-320mg daily (MR: 30mg-120mg)",
+      "mealTiming": "before_food",
+      "drugClass": "Sulfonylurea",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Glipizide", "Glimepiride", "Glyburide", "Gliclazide-Metformin"],
+      "phoneticAliases": {
+        "english": ["gli-cla-zide", "gly-cla-zide"],
+        "hindi": ["ग्लिक्लाजाइड", "ग्लिक्लाजाइड"],
+        "telugu": ["గ్లిక్లాజైడ్", "గ్లిక్లాజైడ్"]
+      },
+      "criticalWarnings": [
+        "Hypoglycemia risk (esp. elderly, renal/hepatic impairment)",
+        "Weight gain",
+        "Avoid skipping meals"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Blood glucose", "HbA1c", "Weight"]
+    },
+    {
+      "genericName": "Pioglitazone",
+      "brandNames": ["Actos", "Pioglitazone", "Pioz", "Pioglar", "Glizone"],
+      "standardStrengths": ["7.5mg", "15mg", "30mg", "45mg"],
+      "commonDosageRange": "15mg-45mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "Thiazolidinedione (TZD)",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Rosiglitazone", "Pioglitazone-Metformin", "Pioglitazone-Glimepiride"],
+      "phoneticAliases": {
+        "english": ["pyo-gli-ta-zone", "pee-oh-gli-ta-zone"],
+        "hindi": ["पायोग्लिटाजोन", "पियो글िटाजोन"],
+        "telugu": ["పయోగ్లిటాజోన్", "పియోగ్లిటాజోన్"]
+      },
+      "criticalWarnings": [
+        "Fluid retention/heart failure exacerbation",
+        "Weight gain",
+        "Bladder cancer signal (long-term)",
+        "Fracture risk (women)"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Weight", "Edema", "HF symptoms", "HbA1c"]
+    },
+    {
+      "genericName": "Sitagliptin",
+      "brandNames": ["Januvia", "Sitagliptin", "Sitaglipt", "Sitalip", "Zituvia"],
+      "standardStrengths": ["25mg", "50mg", "100mg"],
+      "commonDosageRange": "100mg once daily (adjust for renal function)",
+      "mealTiming": "anytime",
+      "drugClass": "DPP-4 Inhibitor",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Vildagliptin", "Linagliptin", "Saxagliptin", "Sitagliptin-Metformin"],
+      "phoneticAliases": {
+        "english": ["si-tag-lip-tin", "sit-a-gliptin"],
+        "hindi": ["सिटाग्लिप्टिन", "सिटाग्लिप्टिन"],
+        "telugu": ["సిటాగ్లిప్టిన్", "సిటాగ్లిప్టిన్"]
+      },
+      "criticalWarnings": [
+        "Renal dose adjustment required",
+        "Pancreatitis reported (rare)",
+        "Joint pain (arthralgia)"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Renal function", "Pancreatitis symptoms"]
+    },
+    {
+      "genericName": "Vildagliptin",
+      "brandNames": ["Galvus", "Vildagliptin", "Vilda", "Vildalip", "Vildamac"],
+      "standardStrengths": ["50mg"],
+      "commonDosageRange": "50mg twice daily",
+      "mealTiming": "anytime",
+      "drugClass": "DPP-4 Inhibitor",
+      "therapeuticCategory": "Type 2 Diabetes",
+      "lasaWarnings": ["Sitagliptin", "Linagliptin", "Saxagliptin", "Vildagliptin-Metformin"],
+      "phoneticAliases": {
+        "english": ["vil-da-gliptin", "vild-a-gliptin"],
+        "hindi": ["विल्डाग्लिप्टिन", "विल्डाग्लिप्टिन"],
+        "telugu": ["విల్డాగ్లిప్టిన్", "విల్డాగ్లిప్టిన్"]
+      },
+      "criticalWarnings": [
+        "Hepatotoxicity - monitor liver enzymes",
+        "Not recommended in severe hepatic impairment",
+        "Renal dose adjustment"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Liver enzymes", "Renal function"]
+    },
+    {
+      "genericName": "Empagliflozin",
+      "brandNames": ["Jardiance", "Empagliflozin", "Empalip", "Empazin", "Empaglif"],
+      "standardStrengths": ["10mg", "25mg"],
+      "commonDosageRange": "10mg-25mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "SGLT2 Inhibitor",
+      "therapeuticCategory": "Type 2 Diabetes / Heart failure / CKD",
+      "lasaWarnings": ["Dapagliflozin", "Canagliflozin", "Empagliflozin-Metformin", "Empagliflozin-Linagliptin"],
+      "phoneticAliases": {
+        "english": ["em-pag-li-flo-zin", "em-pag-li-floh-zin"],
+        "hindi": ["एम्पाग्लिफ्लोजिन", "एम्पाग्लिफ्लोजिन"],
+        "telugu": ["ఎంపాగ్లిఫ్లోజిన్", "ఎంపాగ్లిఫ్లోజిన్"]
+      },
+      "criticalWarnings": [
+        "Genital mycotic infections common",
+        "Euglycemic DKA risk (illness, surgery, low carb diet)",
+        "Volume depletion/hypotension in elderly"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Genital infections", "Ketones if ill", "Volume status", "Renal function"]
+    },
+    {
+      "genericName": "Dapagliflozin",
+      "brandNames": ["Forxiga", "Dapagliflozin", "Dapalip", "Dapazin", "Dapaglif"],
+      "standardStrengths": ["5mg", "10mg"],
+      "commonDosageRange": "5mg-10mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "SGLT2 Inhibitor",
+      "therapeuticCategory": "Type 2 Diabetes / Heart failure / CKD",
+      "lasaWarnings": ["Empagliflozin", "Canagliflozin", "Dapagliflozin-Metformin", "Dapagliflozin-Saxagliptin"],
+      "phoneticAliases": {
+        "english": ["dap-a-gli-flo-zin", "da-pag-li-flo-zin"],
+        "hindi": ["डापाग्लिफ्लोजिन", "डापाग्लिफ्लोजिन"],
+        "telugu": ["డాపాగ్లిఫ్లోజిన్", "డాపాగ్లిఫ్లోజిన్"]
+      },
+      "criticalWarnings": [
+        "Genital mycotic infections",
+        "Euglycemic DKA risk",
+        "Fournier's gangrene (rare)",
+        "Amputation risk (canagliflozin signal)"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Genital infections", "Ketones if ill", "Volume status", "Renal function", "Foot exams"]
+    },
+    {
+      "genericName": "Insulin Glargine",
+      "brandNames": ["Lantus", "Basalog", "Glargine", "Toujeo", "Semglee", "Abasaglar"],
+      "standardStrengths": ["100 U/mL", "300 U/mL (Toujeo)"],
+      "commonDosageRange": "Individualized, once daily",
+      "mealTiming": "anytime (consistent time)",
+      "drugClass": "Long-acting Basal Insulin Analog",
+      "therapeuticCategory": "Type 1 & Type 2 Diabetes",
+      "lasaWarnings": ["Insulin Detemir", "Insulin Degludec", "Insulin Glargine U300 vs U100"],
+      "phoneticAliases": {
+        "english": ["in-su-lin glar-gine", "in-su-lin glar-jeen"],
+        "hindi": ["इंसुलिन ग्लार्जिन", "इंसुलिन ग्लार्जिन"],
+        "telugu": ["ఇన్సులిన్ గ్లార్జిన్", "ఇన్సులిన్ గ్లార్జిన్"]
+      },
+      "criticalWarnings": [
+        "HYPOGLYCEMIA - can be severe/fatal",
+        "Do NOT mix with other insulins",
+        "Rotate injection sites",
+        "Toujeo (U300) NOT interchangeable with U100"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Blood glucose (frequent)", "HbA1c", "Hypoglycemia episodes", "Injection sites"]
+    },
+    {
+      "genericName": "Insulin Aspart",
+      "brandNames": ["NovoRapid", "FiAsp", "Insulin Aspart", "Novolog", "Kirsty"],
+      "standardStrengths": ["100 U/mL"],
+      "commonDosageRange": "Individualized, before meals",
+      "mealTiming": "before_food (0-15 min before meal)",
+      "drugClass": "Rapid-acting Insulin Analog",
+      "therapeuticCategory": "Type 1 & Type 2 Diabetes (prandial)",
+      "lasaWarnings": ["Insulin Lispro", "Insulin Glulisine", "Insulin Aspart - Fiasp (faster)"],
+      "phoneticAliases": {
+        "english": ["in-su-lin as-part", "in-su-lin as-pahrt"],
+        "hindi": ["इंसुलिन एस्पार्ट", "इंसुलिन एस्पार्ट"],
+        "telugu": ["ఇన్సులిన్ అస్పార్ట్", "ఇన్సులిన్ అస్పార్ట్"]
+      },
+      "criticalWarnings": [
+        "HYPOGLYCEMIA - rapid onset",
+        "Must eat within 15 min of injection",
+        "Rotate sites"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Blood glucose (pre/post meal)", "HbA1c", "Hypoglycemia"]
+    },
+    {
+      "genericName": "Duloxetine",
+      "brandNames": ["Cymbalta", "Duloxetine", "Dulane", "Duzela", "Dulox"],
+      "standardStrengths": ["20mg", "30mg", "40mg", "60mg"],
+      "commonDosageRange": "30mg-60mg once daily",
+      "mealTiming": "after_food",
+      "drugClass": "SNRI Antidepressant",
+      "therapeuticCategory": "Depression / Anxiety / Diabetic neuropathy / Fibromyalgia / Chronic pain",
+      "lasaWarnings": ["Venlafaxine", "Desvenlafaxine", "Duloxetine-DR", "Fluoxetine"],
+      "phoneticAliases": {
+        "english": ["doo-lox-e-teen", "du-lox-e-teen"],
+        "hindi": ["डुलोक्सेटिन", "डुलोक्सेटिन"],
+        "telugu": ["డులాక్సెటిన్", "డులాక్సెటిన్"]
+      },
+      "criticalWarnings": [
+        "Suicidality risk (young adults)",
+        "Serotonin syndrome with MAOIs/SSRIs",
+        "Hepatotoxicity - avoid substantial alcohol",
+        "Discontinuation syndrome - taper slowly"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Mood/suicidality", "Liver enzymes", "BP", "Discontinuation symptoms"]
+    },
+    {
+      "genericName": "Escitalopram",
+      "brandNames": ["Lexapro", "Escitalopram", "Cipralex", "Escita", "Estalop"],
+      "standardStrengths": ["5mg", "10mg", "20mg"],
+      "commonDosageRange": "10mg-20mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "SSRI Antidepressant",
+      "therapeuticCategory": "Depression / Generalized Anxiety Disorder",
+      "lasaWarnings": ["Citalopram", "Escitalopram-Oxalate", "Fluoxetine", "Sertraline"],
+      "phoneticAliases": {
+        "english": ["es-sy-tal-o-pram", "es-i-tal-o-pram"],
+        "hindi": ["एस्किटालोप्राम", "एस्किटालोप्राम"],
+        "telugu": ["ఎస్కిటాలోప్రామ్", "ఎస్కిటాలోప్రామ్"]
+      },
+      "criticalWarnings": [
+        "Suicidality risk <25 years",
+        "Serotonin syndrome",
+        "QTc prolongation (dose-dependent)",
+        "Discontinuation syndrome"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Mood/suicidality", "QTc if risk factors", "Discontinuation symptoms"]
+    },
+    {
+      "genericName": "Sertraline",
+      "brandNames": ["Zoloft", "Sertraline", "Serlift", "Setrona", "Sertima"],
+      "standardStrengths": ["25mg", "50mg", "100mg"],
+      "commonDosageRange": "50mg-200mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "SSRI Antidepressant",
+      "therapeuticCategory": "Depression / OCD / Panic / PTSD / Social anxiety",
+      "lasaWarnings": ["Citalopram", "Escitalopram", "Fluoxetine", "Sertraline-Hydrochloride"],
+      "phoneticAliases": {
+        "english": ["ser-tra-leen", "sur-tra-leen"],
+        "hindi": ["सर्ट्रालीन", "सर्ट्रालीन"],
+        "telugu": ["సెర్ట్రాలిన్", "సెర్ట్రాలిన్"]
+      },
+      "criticalWarnings": [
+        "Suicidality risk <25 years",
+        "Serotonin syndrome",
+        "GI bleeding risk (with NSAIDs/anticoagulants)",
+        "Discontinuation syndrome"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Mood/suicidality", "Bleeding signs", "Discontinuation symptoms"]
+    },
+    {
+      "genericName": "Pregabalin",
+      "brandNames": ["Lyrica", "Pregabalin", "Pregaba", "Pregalin", "Pregabid"],
+      "standardStrengths": ["25mg", "50mg", "75mg", "150mg", "300mg"],
+      "commonDosageRange": "150mg-600mg daily in 2-3 divided doses",
+      "mealTiming": "anytime",
+      "drugClass": "GABA Analog / Anticonvulsant",
+      "therapeuticCategory": "Neuropathic pain / Fibromyalgia / GAD / Epilepsy (adjunct)",
+      "lasaWarnings": ["Gabapentin", "Pregabalin-ER", "Pregabalin-Methylcobalamin"],
+      "phoneticAliases": {
+        "english": ["pre-gab-a-lin", "pre-gab-ah-lin"],
+        "hindi": ["प्रेगाबालिन", "प्रेगाबालिन"],
+        "telugu": ["ప్రెగాబాలిన్", "ప్రెగాబాలిన్"]
+      },
+      "criticalWarnings": [
+        "Dizziness, somnolence, weight gain",
+        "Respiratory depression with opioids",
+        "Angioedema (rare)",
+        "Withdrawal syndrome - taper",
+        "Schedule V controlled substance (US)"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["CNS depression", "Weight", "Edema", "Respiratory status with opioids"]
+    },
+    {
+      "genericName": "Gabapentin",
+      "brandNames": ["Neurontin", "Gabapentin", "Gabantin", "Gaban", "Gaba"],
+      "standardStrengths": ["100mg", "300mg", "400mg", "600mg", "800mg"],
+      "commonDosageRange": "300mg-3600mg daily in 3 divided doses",
+      "mealTiming": "anytime",
+      "drugClass": "GABA Analog / Anticonvulsant",
+      "therapeuticCategory": "Neuropathic pain / Epilepsy (adjunct) / Restless legs",
+      "lasaWarnings": ["Pregabalin", "Gabapentin-ER", "Gabapentin-Enacarbil", "Gabapentin-Methylcobalamin"],
+      "phoneticAliases": {
+        "english": ["gab-a-pen-tin", "gab-ah-pen-tin"],
+        "hindi": ["गैबापेंटिन", "गैबापेंटिन"],
+        "telugu": ["గాబాపెంటిన్", "గాబాపెంటిన్"]
+      },
+      "criticalWarnings": [
+        "Dizziness, somnolence, ataxia",
+        "Respiratory depression with opioids",
+        "Renal dose adjustment CRITICAL",
+        "Suicidality risk",
+        "Withdrawal syndrome"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Renal function (dose adjust)", "CNS depression", "Suicidality", "Respiratory with opioids"]
+    },
+    {
+      "genericName": "Montelukast",
+      "brandNames": ["Montair", "Singulair", "Montelukast", "Montek", "Mlcikast"],
+      "standardStrengths": ["4mg (chewable)", "5mg (chewable)", "10mg"],
+      "commonDosageRange": "10mg once daily at bedtime (adults)",
+      "mealTiming": "anytime",
+      "drugClass": "Leukotriene Receptor Antagonist",
+      "therapeuticCategory": "Asthma / Allergic rhinitis",
+      "lasaWarnings": ["Montelukast-Sodium", "Zafirlukast", "Montelukast-Levocetirizine"],
+      "phoneticAliases": {
+        "english": ["mon-te-lu-kast", "mon-tel-u-kast"],
+        "hindi": ["मोंटेलुकास्ट", "मोंटेलुकास्ट"],
+        "telugu": ["మోంటెలుకాస్ట్", "మోంటెలుకాస్ట్"]
+      },
+      "criticalWarnings": [
+        "Neuropsychiatric events: agitation, depression, suicidality",
+        "Churg-Strauss syndrome (rare)",
+        "Not for acute bronchospasm"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Mood/behavior changes", "Suicidality", "Liver enzymes"]
+    },
+    {
+      "genericName": "Levocetirizine",
+      "brandNames": ["Vozet", "Levocetirizine", "Lecope", "Levoz", "Lecet"],
+      "standardStrengths": ["5mg"],
+      "commonDosageRange": "5mg once daily (evening)",
+      "mealTiming": "anytime",
+      "drugClass": "Second-generation Antihistamine (active enantiomer)",
+      "therapeuticCategory": "Allergic rhinitis / Urticaria",
+      "lasaWarnings": ["Cetirizine", "Levocetirizine-Montelukast", "Fexofenadine", "Desloratadine"],
+      "phoneticAliases": {
+        "english": ["lee-vo-se-tir-a-zeen", "lev-o-set-ir-a-zeen"],
+        "hindi": ["लेवोसेटिरिज़िन", "लेवोसेटिरिज़िन"],
+        "telugu": ["లెవోసెటిరిజైన్", "లెవోసెటిరిజైన్"]
+      },
+      "criticalWarnings": [
+        "Somnolence (less than cetirizine but possible)",
+        "Renal dose adjustment (CrCl <50 mL/min)",
+        "Avoid alcohol"
+      ],
+      "pregnancyCategory": "B",
+      "requiresMonitoring": ["Drowsiness", "Renal function"]
+    },
+    {
+      "genericName": "Fexofenadine",
+      "brandNames": ["Allegra", "Fexofenadine", "Fexofast", "Fexo", "Telfast"],
+      "standardStrengths": ["120mg", "180mg"],
+      "commonDosageRange": "120mg-180mg once daily",
+      "mealTiming": "before_food (water only)",
+      "drugClass": "Second-generation Antihistamine (non-sedating)",
+      "therapeuticCategory": "Allergic rhinitis / Urticaria",
+      "lasaWarnings": ["Cetirizine", "Levocetirizine", "Fexofenadine-Pseudoephedrine", "Desloratadine"],
+      "phoneticAliases": {
+        "english": ["fex-o-fen-a-deen", "fex-oh-fen-a-deen"],
+        "hindi": ["फेक्सोफेनाडाइन", "फेक्सोफेनाडाइन"],
+        "telugu": ["ఫెక్సోఫెనాడిన్", "ఫెక్సోఫెనాడిన్"]
+      },
+      "criticalWarnings": [
+        "Take with water only (fruit juice reduces absorption)",
+        "Minimal sedation",
+        "Renal dose adjustment"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Renal function", "Drowsiness (rare)"]
+    },
+    {
+      "genericName": "Tamsulosin",
+      "brandNames": ["Flomax", "Tamsulosin", "Tamsulon", "Tams", "Urimax"],
+      "standardStrengths": ["0.2mg", "0.4mg"],
+      "commonDosageRange": "0.4mg once daily after same meal",
+      "mealTiming": "after_food",
+      "drugClass": "Alpha-1a Blocker",
+      "therapeuticCategory": "Benign Prostatic Hyperplasia (BPH)",
+      "lasaWarnings": ["Alfuzosin", "Silodosin", "Doxazosin", "Tamsulosin-Dutasteride"],
+      "phoneticAliases": {
+        "english": ["tam-su-lo-sin", "tam-soo-lo-sin"],
+        "hindi": ["टैम्सुलोसिन", "टैम्सुलोसिन"],
+        "telugu": ["ట্যাম్సులోసిన్", "ట্যাম్సులోసిన్"]
+      },
+      "criticalWarnings": [
+        "First-dose orthostatic hypotension",
+        "Intraoperative floppy iris syndrome (IFIS) - tell eye surgeon",
+        "Ejaculatory disorders"
+      ],
+      "pregnancyCategory": "B (not for women)",
+      "requiresMonitoring": ["BP (standing)", "PSA (prostate cancer screening)"]
+    },
+    {
+      "genericName": "Finasteride",
+      "brandNames": ["Propecia", "Finasteride", "Finax", "Finpecia", "Fincar"],
+      "standardStrengths": ["1mg", "5mg"],
+      "commonDosageRange": "1mg daily (androgenetic alopecia) / 5mg daily (BPH)",
+      "mealTiming": "anytime",
+      "drugClass": "5-alpha-Reductase Inhibitor",
+      "therapeuticCategory": "BPH / Male Pattern Baldness",
+      "lasaWarnings": ["Dutasteride", "Finasteride-Topical", "Tamsulosin-Finasteride"],
+      "phoneticAliases": {
+        "english": ["fin-as-ter-ide", "fin-as-tuh-ride"],
+        "hindi": ["फिनास्टेराइड", "फिनास्टेराइड"],
+        "telugu": ["ఫినాస్టెరైడ్", "ఫినాస్టెరైడ్"]
+      },
+      "criticalWarnings": [
+        "Women/children: do NOT handle crushed tablets (teratogen)",
+        "Sexual dysfunction (libido, ED, ejaculation)",
+        "Depression/suicidality reports",
+        "PSA reduced by ~50% - adjust interpretation"
+      ],
+      "pregnancyCategory": "X (women)",
+      "requiresMonitoring": ["Sexual function", "Mood", "PSA (interpret cautiously)"]
+    },
+    {
+      "genericName": "Dutasteride",
+      "brandNames": ["Avodart", "Dutasteride", "Dutas", "Duprost", "Dutagen"],
+      "standardStrengths": ["0.5mg"],
+      "commonDosageRange": "0.5mg once daily",
+      "mealTiming": "anytime",
+      "drugClass": "5-alpha-Reductase Inhibitor (dual type I & II)",
+      "therapeuticCategory": "BPH",
+      "lasaWarnings": ["Finasteride", "Dutasteride-Tamsulosin"],
+      "phoneticAliases": {
+        "english": ["doo-tas-ter-ide", "du-tas-ter-ide"],
+        "hindi": ["ड्यूटास्टेराइड", "ड्यूटास्टेराइड"],
+        "telugu": ["డ్యూటాస్టెరైడ్", "డ్యూటాస్టెరైడ్"]
+      },
+      "criticalWarnings": [
+        "Women/children: do NOT handle (teratogen)",
+        "Long half-life (~5 weeks) - effects persist after stopping",
+        "Sexual dysfunction",
+        "PSA reduced by ~50%"
+      ],
+      "pregnancyCategory": "X (women)",
+      "requiresMonitoring": ["Sexual function", "Mood", "PSA", "Liver enzymes"]
+    },
+    {
+      "genericName": "Alprazolam",
+      "brandNames": ["Xanax", "Alprazolam", "Alprax", "Restyl", "Anxit"],
+      "standardStrengths": ["0.25mg", "0.5mg", "1mg", "2mg"],
+      "commonDosageRange": "0.25mg-4mg daily divided (anxiety); 0.5mg-1mg at bedtime (panic)",
+      "mealTiming": "anytime",
+      "drugClass": "Benzodiazepine (short-acting)",
+      "therapeuticCategory": "Anxiety / Panic disorder",
+      "lasaWarnings": ["Lorazepam", "Clonazepam", "Alprazolam-XR", "Diazepam"],
+      "phoneticAliases": {
+        "english": ["al-praz-o-lam", "alp-rah-zol-am"],
+        "hindi": ["अल्प्राजोलम", "अल्प्राजोलम"],
+        "telugu": ["అల్ప్రజోలం", "అల్ప్రజోలం"]
+      },
+      "criticalWarnings": [
+        "DEPENDENCE/TOLERANCE - short-term use only",
+        "Respiratory depression with opioids/alcohol",
+        "Seizure risk on abrupt withdrawal",
+        "Schedule IV controlled substance"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Dependence signs", "Sedation", "Respiratory status with opioids", "Withdrawal symptoms"]
+    },
+    {
+      "genericName": "Clonazepam",
+      "brandNames": ["Rivotril", "Clonazepam", "Lonazep", "Clonotril", "Klonopin"],
+      "standardStrengths": ["0.25mg", "0.5mg", "1mg", "2mg"],
+      "commonDosageRange": "0.5mg-4mg daily divided (seizure); 0.25mg-1mg (panic)",
+      "mealTiming": "anytime",
+      "drugClass": "Benzodiazepine (long-acting)",
+      "therapeuticCategory": "Panic disorder / Seizure / Anxiety",
+      "lasaWarnings": ["Alprazolam", "Lorazepam", "Clonazepam-Dispersible", "Diazepam"],
+      "phoneticAliases": {
+        "english": ["klo-naz-e-pam", "klo-naz-e-pam"],
+        "hindi": ["क्लोनाजेपम", "क्लोनाजेपम"],
+        "telugu": ["క్లోనజేపం", "క్లోనజేపం"]
+      },
+      "criticalWarnings": [
+        "DEPENDENCE/TOLERANCE",
+        "Respiratory depression with opioids",
+        "Withdrawal seizures",
+        "Schedule IV controlled substance"
+      ],
+      "pregnancyCategory": "D",
+      "requiresMonitoring": ["Dependence", "Sedation", "Seizure control", "Withdrawal"]
+    },
+    {
+      "genericName": "Zolpidem",
+      "brandNames": ["Stilnox", "Zolpidem", "Zolfresh", "Zopidem", "Zolpiheal"],
+      "standardStrengths": ["5mg", "10mg"],
+      "commonDosageRange": "5mg-10mg at bedtime (immediate release)",
+      "mealTiming": "before_food (empty stomach)",
+      "drugClass": "Non-benzodiazepine Hypnotic (Z-drug)",
+      "therapeuticCategory": "Insomnia (short-term)",
+      "lasaWarnings": ["Zaleplon", "Eszopiclone", "Zolpidem-ER", "Zolpidem-SL"],
+      "phoneticAliases": {
+        "english": ["zol-pi-dem", "zol-pih-dem"],
+        "hindi": ["ज़ोलपिडेम", "ज़ोलपिडेम"],
+        "telugu": ["జోల్పిడెం", "జోల్పిడెం"]
+      },
+      "criticalWarnings": [
+        "Complex sleep behaviors (sleepwalking, sleep-driving)",
+        "Next-day impairment (driving)",
+        "Dependence risk",
+        "Take ONLY when 7-8 hours sleep possible"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Sleep behaviors", "Next-day alertness", "Dependence"]
+    },
+    {
+      "genericName": "Rivaroxaban",
+      "brandNames": ["Xarelto", "Rivaroxaban", "Rivaxa", "Rivarox", "Xarox"],
+      "standardStrengths": ["2.5mg", "10mg", "15mg", "20mg"],
+      "commonDosageRange": "10mg-20mg once daily with food (AFib/VTE); 2.5mg BID (CAD/PAD)",
+      "mealTiming": "after_food",
+      "drugClass": "Direct Factor Xa Inhibitor (DOAC)",
+      "therapeuticCategory": "Atrial fibrillation / VTE treatment & prevention / CAD/PAD",
+      "lasaWarnings": ["Apixaban", "Edoxaban", "Dabigatran", "Rivaroxaban-Aspirin"],
+      "phoneticAliases": {
+        "english": ["riv-a-rox-a-ban", "riv-ar-ox-a-ban"],
+        "hindi": ["रिवारॉक्साबैन", "रिवारॉक्साबैन"],
+        "telugu": ["రివారాక్సాబాన్", "రివారాక్సాబాన్"]
+      },
+      "criticalWarnings": [
+        "NO REVERSAL AGENT readily available (andexanet alfa limited)",
+        "Take WITH FOOD for 15/20mg doses (absorption)",
+        "Renal dose adjustment required",
+        "Bleeding risk - no routine monitoring but no easy reversal"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Renal function", "Signs of bleeding", "Hemoglobin", "Liver function"]
+    },
+    {
+      "genericName": "Apixaban",
+      "brandNames": ["Eliquis", "Apixaban", "Apixa", "Apix", "Elique"],
+      "standardStrengths": ["2.5mg", "5mg"],
+      "commonDosageRange": "5mg twice daily (2.5mg BID if 2+ criteria: age≥80, wt≤60kg, Cr≥1.5)",
+      "mealTiming": "anytime",
+      "drugClass": "Direct Factor Xa Inhibitor (DOAC)",
+      "therapeuticCategory": "Atrial fibrillation / VTE treatment & prevention",
+      "lasaWarnings": ["Rivaroxaban", "Edoxaban", "Dabigatran", "Apixaban-5mg vs 2.5mg"],
+      "phoneticAliases": {
+        "english": ["a-pix-a-ban", "ap-ix-a-ban"],
+        "hindi": ["एपिक्साबैन", "एपिक्साबैन"],
+        "telugu": ["అపిక్సాబాన్", "అపిక్సాబాన్"]
+      },
+      "criticalWarnings": [
+        "Renal dose adjustment (CrCl <25 or dialysis: 2.5mg BID)",
+        "Bleeding risk",
+        "No routine monitoring but no easy reversal (andexanet alfa)"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Renal function", "Signs of bleeding", "Hemoglobin", "Weight (for 2.5mg criteria)"]
+    },
+    {
+      "genericName": "Dabigatran",
+      "brandNames": ["Pradaxa", "Dabigatran", "Dabigat", "Dabixa", "Pradex"],
+      "standardStrengths": ["75mg", "110mg", "150mg"],
+      "commonDosageRange": "150mg twice daily (110mg BID if age≥75 or CrCl 30-50)",
+      "mealTiming": "anytime",
+      "drugClass": "Direct Thrombin Inhibitor (DOAC)",
+      "therapeuticCategory": "Atrial fibrillation / VTE treatment & prevention",
+      "lasaWarnings": ["Rivaroxaban", "Apixaban", "Edoxaban", "Dabigatran-Etexilate"],
+      "phoneticAliases": {
+        "english": ["da-big-a-tran", "dab-i-gat-ran"],
+        "hindi": ["डाबीगैट्रान", "डाबीगैट्रान"],
+        "telugu": ["డాబిగట్రాన్", "డాబిగట్రాన్"]
+      },
+      "criticalWarnings": [
+        "Dyspepsia common (take with food if needed)",
+        "Renal clearance - CONTRAINDICATED if CrCl <30",
+        "Idarucizumab (Praxbind) available as reversal agent",
+        "Store in original bottle (moisture sensitive)"
+      ],
+      "pregnancyCategory": "C",
+      "requiresMonitoring": ["Renal function (critical)", "Dyspepsia", "Signs of bleeding", "Hemoglobin"]
+    },
+    {
+      "genericName": "Warfarin",
+      "brandNames": ["Warfarin", "Coumadin", "Warf", "Warf-5", "Uniwarfin"],
+      "standardStrengths": ["1mg", "2mg", "3mg", "4mg", "5mg"],
+      "commonDosageRange": "Highly individualized (typically 2mg-10mg daily) - INR guided",
+      "mealTiming": "anytime (consistent vitamin K intake)",
+      "drugClass": "Vitamin K Antagonist",
+      "therapeuticCategory": "Atrial fibrillation / Mechanical valves / VTE / Antiphospholipid syndrome",
+      "lasaWarnings": ["Warfarin-Sodium", "Acenocoumarol", "Phenprocoumon"],
+      "phoneticAliases": {
+        "english": ["war-far-in", "wawr-far-in"],
+        "hindi": ["वारफरिन", "वारफरिन"],
+        "telugu": ["వార్ఫரిన్", "వార్ఫరిన్"]
+      },
+      "criticalWarnings": [
+        "NARROW THERAPEUTIC INDEX - INR monitoring MANDATORY",
+        "Countless drug/food interactions (vitamin K)",
+        "Bleeding risk - major/fatal",
+        "Teratogenic - CONTRAINDICATED in pregnancy",
+        "Genetic variation (CYP2C9, VKORC1) affects dose"
+      ],
+      "pregnancyCategory": "X",
+      "requiresMonitoring": ["INR (frequent - weekly to monthly)", "Bleeding", "Hemoglobin", "Drug interactions"]
+    },
+    {
+      "genericName": "Methotrexate",
+      "brandNames": ["Methotrexate", "Mexitil", "Folitrax", "Methotrex", "Trexall"],
+      "standardStrengths": ["2.5mg", "5mg", "7.5mg", "10mg", "15mg", "25mg"],
+      "commonDosageRange": "7.5mg-25mg ONCE WEEKLY (NOT daily!)",
+      "mealTiming": "anytime",
+      "drugClass": "Antimetabolite / DMARD",
+      "therapeuticCategory": "Rheumatoid arthritis / Psoriasis / Cancer (high dose)",
+      "lasaWarnings": ["Methotrexate-Daily (dangerous error)", "Methotrexate-Folinic acid rescue", "Sulfasalazine"],
+      "phoneticAliases": {
+        "english": ["meth-o-trex-ate", "meth-oh-trex-ate"],
+        "hindi": ["मेथोट्रेक्सेट", "मेथोट्रेक्सेट"],
+        "telugu": ["మెథോട్రెక్సేట్", "మెథോട్రెక్సేట్"]
+      },
+      "criticalWarnings": [
+        "ONCE WEEKLY ONLY - daily dosing is FATAL",
+        "Folic acid supplementation mandatory",
+        "Hepatotoxicity, myelosuppression, pneumonitis",
+        "Contraindicated in pregnancy (abortifacient)",
+        "Renal/hepatic impairment: dose adjust"
+      ],
+      "pregnancyCategory": "X",
+      "requiresMonitoring": ["CBC (weekly-monthly)", "Liver enzymes", "Renal function", "Chest X-ray (baseline)", "Pregnancy test"]
+    }
+  ]
+}

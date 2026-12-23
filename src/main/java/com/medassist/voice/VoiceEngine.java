@@ -141,18 +141,23 @@ public class VoiceEngine implements SpeechCapable {
      * @param input raw voice/text input
      * @return command type constant
      */
+    private static final Pattern CMD_ADD_PAT      = Pattern.compile("\\badd\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CMD_SCHED_PAT    = Pattern.compile("\\b(schedule|remind(?:er)?)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CMD_TAKEN_PAT    = Pattern.compile("\\b(taken|take|took)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CMD_MISSED_PAT   = Pattern.compile("\\b(missed|miss)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CMD_SCAN_PAT     = Pattern.compile("\\b(scan|prescription)\\b", Pattern.CASE_INSENSITIVE);
+
     @Override
     public String parseCommand(String input) {
         if (input == null || input.isBlank()) return AppConstants.CMD_UNKNOWN;
-        String lo = input.toLowerCase();
 
-        // Order matters — check more-specific before less-specific
-        if (lo.contains("add"))                          return AppConstants.CMD_ADD;
-        if (lo.contains("schedule") || lo.contains("remind")) return AppConstants.CMD_SCHEDULE;
-        if (lo.contains("taken") || lo.contains("take") || lo.contains("took"))
-                                                          return AppConstants.CMD_TAKEN;
-        if (lo.contains("missed") || lo.contains("miss")) return AppConstants.CMD_MISSED;
-        if (lo.contains("scan") || lo.contains("prescription")) return AppConstants.CMD_SCAN;
+        // Order matters — check more-specific intents with word boundaries
+        // (prevents "address" -> ADD, "mistake" -> TAKEN, "dismiss" -> MISSED)
+        if (CMD_ADD_PAT.matcher(input).find())    return AppConstants.CMD_ADD;
+        if (CMD_SCHED_PAT.matcher(input).find())  return AppConstants.CMD_SCHEDULE;
+        if (CMD_TAKEN_PAT.matcher(input).find())  return AppConstants.CMD_TAKEN;
+        if (CMD_MISSED_PAT.matcher(input).find()) return AppConstants.CMD_MISSED;
+        if (CMD_SCAN_PAT.matcher(input).find())   return AppConstants.CMD_SCAN;
         return AppConstants.CMD_UNKNOWN;
     }
 
@@ -209,7 +214,10 @@ public class VoiceEngine implements SpeechCapable {
         // Time
         Matcher tm = TIME_PATTERN.matcher(input);
         if (tm.find()) {
-            result.put("time", parseTime(tm.group(1), tm.group(2), tm.group(3)));
+            String parsedTime = parseTime(tm.group(1), tm.group(2), tm.group(3));
+            if (parsedTime != null) {
+                result.put("time", parsedTime);
+            }
         }
 
         // Frequency
@@ -272,28 +280,31 @@ public class VoiceEngine implements SpeechCapable {
             int hour   = Integer.parseInt(hourStr);
             int minute = (minStr != null) ? Integer.parseInt(minStr) : 0;
 
+            if (minute < 0 || minute > 59) {
+                return null;
+            }
             if (ampm != null) {
+                if (hour < 1 || hour > 12) return null;
                 if (ampm.equalsIgnoreCase("pm") && hour < 12) hour += 12;
                 if (ampm.equalsIgnoreCase("am") && hour == 12) hour = 0;
-            } else if (hour < 7 && ampm == null) {
-                // Heuristic: hours 1–6 without am/pm are likely PM (e.g., "at 9" → 9am is fine, "at 2" → 2pm)
-                // Leave ambiguous — user can adjust in the dialog
+            } else {
+                if (hour < 0 || hour > 23) return null;
             }
 
             return String.format("%02d:%02d", hour, minute);
         } catch (NumberFormatException e) {
-            return LocalTime.now().plusHours(1).format(DateTimeFormatter.ofPattern("HH:mm"));
+            return null;
         }
     }
 
     /**
-     * Removes trailing noise words ("dose", "medication", "medicine", "tablet") from
-     * an extracted drug name and trims whitespace.
+     * Removes trailing noise words ("dose", "medication", "medicine", "tablet", "tab", "pill",
+     * "as taken", "as missed") from an extracted drug name and trims whitespace.
      *
      * @param raw the raw extracted drug name
      * @return cleaned drug name string
      */
     private String cleanDrugName(String raw) {
-        return raw.replaceAll("(?i)\\s+(dose|medication|medicine|tablet|tab|pill)s?$", "").trim();
+        return raw.replaceAll("(?i)\\s+(as taken|as missed|dose|medication|medicine|tablet|tab|pill)s?$", "").trim();
     }
 }

@@ -74,21 +74,36 @@ public class MainFrame extends JFrame {
     // ── Patient & Services ──────────────────────────────────────────────────────
 
     private void loadOrCreatePatient() {
-        try { patient = FileStorageUtil.loadPatient(); }
-        catch (Exception e) { patient = null; }
+        try {
+            patient = FileStorageUtil.loadPatient();
+        } catch (IOException e) {
+            System.err.println("[MainFrame] Failed to load patient_data.json: " + e.getMessage());
+            JOptionPane.showMessageDialog(this,
+                    "Could not read saved patient data (it has been backed up to preserve records):\n"
+                            + e.getMessage()
+                            + "\n\nStarting with an empty session so existing records are NOT overwritten.",
+                    "⚠  Data Recovery Warning",
+                    JOptionPane.ERROR_MESSAGE);
+            Caregiver cg = new Caregiver("Unconfigured Caregiver", "", "", "Caregiver");
+            patient = new Patient("RECOVERY", "Recovery Session", Language.ENGLISH, cg);
+            return;
+        }
         if (patient == null) {
             patient = createDemoPatient();
-            try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+            try { FileStorageUtil.savePatient(patient); }
+            catch (IOException ex) {
+                System.err.println("[MainFrame] Could not persist initial demo patient: " + ex.getMessage());
+            }
         }
     }
 
     private Patient createDemoPatient() {
         Caregiver cg = new Caregiver("Priya Sharma", "priya.sharma@example.com", "+91-9876543210", "Daughter");
         Patient p = new Patient("P-001", "Ramu Rao", Language.ENGLISH, cg);
-        p.addMedication(new Medication("Metformin 500mg",    "1 tablet", "twice daily",             LocalTime.of(8,  0), false));
-        p.addMedication(new Medication("Amlodipine 5mg",     "1 tablet", "once daily",              LocalTime.of(9,  0), true));
-        p.addMedication(new Medication("Atorvastatin 20mg",  "1 tablet", "once daily at bedtime",   LocalTime.of(21, 0), false));
-        p.addMedication(new Medication("Aspirin 81mg",       "1 tablet", "once daily",              LocalTime.of(10, 0), true));
+        p.addMedication(new Medication("Metformin",    "500mg", "twice daily",           LocalTime.of(8,  0), false));
+        p.addMedication(new Medication("Amlodipine",   "5mg",   "once daily",            LocalTime.of(9,  0), true));
+        p.addMedication(new Medication("Atorvastatin", "20mg",  "once daily at bedtime", LocalTime.of(21, 0), false));
+        p.addMedication(new Medication("Aspirin",      "75mg",  "once daily",            LocalTime.of(10, 0), true));
         return p;
     }
 
@@ -176,7 +191,22 @@ public class MainFrame extends JFrame {
         wrapper.setOpaque(false);
         wrapper.setBorder(new EmptyBorder(12, 0, 12, 0));
         wrapper.add(hdr);
-        return wrapper;
+
+        // Add persistent non-clinical disclaimer below header
+        JLabel disclaimer = new JLabel(AppConstants.NON_CLINICAL_DISCLAIMER);
+        disclaimer.setFont(new Font("Segoe UI", Font.ITALIC, 10));
+        disclaimer.setForeground(new Color(255, 180, 80, 180));
+        disclaimer.setBorder(new EmptyBorder(4, 22, 4, 22));
+
+        JPanel disclaimerWrapper = new JPanel(new BorderLayout());
+        disclaimerWrapper.setOpaque(false);
+        disclaimerWrapper.add(disclaimer, BorderLayout.CENTER);
+
+        JPanel headerWithDisclaimer = new JPanel(new BorderLayout());
+        headerWithDisclaimer.setOpaque(false);
+        headerWithDisclaimer.add(wrapper, BorderLayout.NORTH);
+        headerWithDisclaimer.add(disclaimerWrapper, BorderLayout.SOUTH);
+        return headerWithDisclaimer;
     }
 
     private JPanel buildPatientChip() {
@@ -345,6 +375,7 @@ public class MainFrame extends JFrame {
                 int c = JOptionPane.showConfirmDialog(MainFrame.this,
                         "Stop MedAssist and exit?", "Confirm Exit", JOptionPane.YES_NO_OPTION);
                 if (c == JOptionPane.YES_OPTION) {
+                    if (voicePanel != null) voicePanel.shutdown();
                     reminderService.cancelReminder();
                     escalationService.stopMonitoring();
                     dispose(); System.exit(0);
@@ -361,6 +392,10 @@ public class MainFrame extends JFrame {
         t.setDaemon(true); t.start();
         escalationService.startMonitoring();
         System.out.println("[MainFrame] Background services started.");
+    }
+
+    public void switchToMedicationsTab() {
+        switchTab(0);
     }
 
     public ReminderService   getReminderService()   { return reminderService; }
@@ -428,10 +463,10 @@ public class MainFrame extends JFrame {
 
         String[][] rows = {
             {"Version",     AppConstants.APP_VERSION},
-            {"Description", "AI Medication Adherence System"},
+            {"Description", "Offline-first Medication Adherence Prototype"},
             {"Developer",   "MedAssist Team"},
-            {"College",     "Your College Name Here"},
-            {"Subject",     "Advanced Java Programming"},
+            {"Dataset",     "Offline drugs.json & interactions.json"},
+            {"Safety",      "Non-clinical educational prototype only"},
             {"Build",       "Java SE 17 · Maven · Swing"}
         };
         for (String[] r : rows) {

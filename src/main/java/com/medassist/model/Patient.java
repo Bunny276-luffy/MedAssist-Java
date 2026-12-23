@@ -1,5 +1,6 @@
 package com.medassist.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -17,6 +18,7 @@ import java.util.ArrayList;
  * @see Caregiver
  * @see Language
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Patient implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -35,6 +37,13 @@ public class Patient implements Serializable {
 
     /** The caregiver responsible for receiving escalation alerts. */
     private Caregiver caregiver;
+
+    /**
+     * No-arg constructor for JSON deserialization.
+     */
+    public Patient() {
+        this.medications = new ArrayList<>();
+    }
 
     /**
      * Constructs a fully-initialised {@code Patient} with an empty medication list.

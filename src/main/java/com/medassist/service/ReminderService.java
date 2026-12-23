@@ -92,7 +92,14 @@ public class ReminderService extends BaseReminder implements Notifiable {
             return;
         }
 
-        for (Medication med : patient.getMedications()) {
+        for (Medication med : new ArrayList<>(patient.getMedications())) {
+            if (med.getStatus() == MedicationStatus.TAKEN) {
+                System.out.println("[ReminderService] Skipping already-TAKEN medication: " + med.getDrugName());
+                continue;
+            }
+            if (med.getScheduledTime() == null) {
+                continue;
+            }
             long delay = DateTimeUtil.secondsUntil(med.getScheduledTime());
             if (delay <= 0) {
                 delay = 5; // fire shortly if time already passed (startup/demo)
@@ -120,6 +127,9 @@ public class ReminderService extends BaseReminder implements Notifiable {
      * @param medication the medication due now
      */
     private void handleReminder(Patient patient, Medication medication) {
+        if (medication.getStatus() == MedicationStatus.TAKEN) {
+            return;
+        }
         if (!ActivityMonitor.isUserActive()) {
             System.out.println("[ReminderService] Patient inactive — delaying '"
                     + medication.getDrugName() + "' by "
@@ -142,6 +152,9 @@ public class ReminderService extends BaseReminder implements Notifiable {
      */
     @Override
     public void fireAlert(Patient patient, Medication medication) {
+        if (medication.getStatus() == MedicationStatus.TAKEN) {
+            return;
+        }
         String message = "Time to take your medication: " + medication.getDrugName()
                 + ", " + medication.getDosage()
                 + ". Frequency: " + medication.getFrequency() + ".";
@@ -163,11 +176,17 @@ public class ReminderService extends BaseReminder implements Notifiable {
             System.err.println("[ReminderService] Failed to save dose log: " + e.getMessage());
         }
 
-        // If critical and no confirmation after grace period, mark CRITICAL_MISSED
+        // If critical and no confirmation after grace period, mark CRITICAL_MISSED and persist
         if (medication.isCritical()) {
             scheduler.schedule(() -> {
                 if (medication.getStatus() == MedicationStatus.PENDING) {
                     medication.setStatus(MedicationStatus.CRITICAL_MISSED);
+                    try {
+                        FileStorageUtil.savePatient(patient);
+                    } catch (IOException ex) {
+                        System.err.println("[ReminderService] Failed to persist CRITICAL_MISSED status: "
+                                + ex.getMessage());
+                    }
                     String alertMsg = "CRITICAL MISSED: " + medication.getDrugName()
                             + " for patient " + patient.getName();
                     sendNotification(alertMsg);

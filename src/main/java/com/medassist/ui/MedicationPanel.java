@@ -3,6 +3,7 @@ package com.medassist.ui;
 import com.medassist.model.Medication;
 import com.medassist.model.MedicationStatus;
 import com.medassist.model.Patient;
+import com.medassist.service.MedicationValidator;
 import com.medassist.util.DateTimeUtil;
 import com.medassist.util.FileStorageUtil;
 import com.medassist.model.DoseLog;
@@ -274,7 +275,13 @@ public class MedicationPanel extends JPanel {
         med.setStatus(MedicationStatus.TAKEN);
         DoseLog log = new DoseLog(med.getDrugName(), med.getScheduledTime(), LocalTime.now(), MedicationStatus.TAKEN);
         try { FileStorageUtil.saveDoseLog(log); FileStorageUtil.savePatient(patient); }
-        catch (IOException ex) { System.err.println("Save failed: " + ex.getMessage()); }
+        catch (IOException ex) {
+            med.setStatus(MedicationStatus.PENDING);
+            JOptionPane.showMessageDialog(this,
+                    "Failed to save dose status:\n" + ex.getMessage(),
+                    "Save Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         refreshTable();
         JOptionPane.showMessageDialog(this, "✅  " + med.getDrugName() + " marked as taken!",
                 "Dose Recorded", JOptionPane.INFORMATION_MESSAGE);
@@ -392,8 +399,71 @@ public class MedicationPanel extends JPanel {
                 return;
             }
 
-            patient.addMedication(new Medication(name, dose, freq, scheduledTime, critBox.isSelected()));
-            try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+            MedicationValidator validator = MedicationValidator.getInstance();
+            validator.initialize();
+
+            if (validator.isDuplicateInPatientList(name, patient.getMedications())) {
+                errorLabel.setText("⚠  \"" + name + "\" is already in your medication list.");
+                return;
+            }
+
+            MedicationValidator.ValidationResult vr = validator.validateDrugName(name);
+            StringBuilder warn = new StringBuilder();
+            String canonical = name;
+            if (!vr.hasMatch()) {
+                warn.append("⚠  \"").append(name).append("\" was not found in the offline drug database.\n");
+            } else {
+                canonical = vr.getPrimaryMatch().getGenericName();
+                if (vr.getMatchType() != MedicationValidator.ValidationResult.MatchType.EXACT) {
+                    warn.append("⚠  ").append(vr.getMessage()).append("\n")
+                        .append("   Closest match: ").append(canonical).append("\n");
+                }
+                java.util.List<String> existingNames = patient.getMedications().stream()
+                        .map(Medication::getDrugName).toList();
+                var interactions = validator.checkInteractions(canonical, existingNames);
+                if (!interactions.isEmpty()) {
+                    warn.append("⚠  Interaction warning(s):\n");
+                    for (var iw : interactions) {
+                        warn.append("   • [").append(iw.severity()).append("] with ")
+                            .append(iw.drugB()).append(": ").append(iw.clinicalEffect()).append("\n");
+                    }
+                }
+                var dups = validator.checkDuplicateTherapy(canonical, existingNames);
+                if (!dups.isEmpty()) {
+                    warn.append("⚠  Duplicate-therapy warning(s):\n");
+                    for (var dw : dups) {
+                        warn.append("   • [").append(dw.severity()).append("] ")
+                            .append(dw.category()).append(" (with ").append(dw.existingDrug()).append(")\n");
+                    }
+                }
+                var lasa = validator.checkLasaWarnings(canonical);
+                if (!lasa.isEmpty()) {
+                    warn.append("⚠  LASA warning(s) for ").append(canonical).append(" — double-check the label.\n");
+                }
+            }
+
+            if (!warn.isEmpty()) {
+                int proceed = JOptionPane.showConfirmDialog(dialog,
+                        warn + "\nProceed adding \"" + name + "\" (" + dose + ")?",
+                        "Safety Warning — Confirm Medication",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+                if (proceed != JOptionPane.YES_OPTION) {
+                    return;
+                }
+            }
+
+            Medication added = new Medication(name, dose, freq, scheduledTime, critBox.isSelected());
+            patient.addMedication(added);
+            try {
+                FileStorageUtil.savePatient(patient);
+            } catch (IOException ex) {
+                patient.getMedications().remove(added);
+                JOptionPane.showMessageDialog(dialog,
+                        "Failed to save patient records:\n" + ex.getMessage(),
+                        "Save Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             refreshTable();
             dialog.dispose();
             JOptionPane.showMessageDialog(MedicationPanel.this,
@@ -428,7 +498,15 @@ public class MedicationPanel extends JPanel {
                 JOptionPane.WARNING_MESSAGE);
         if (choice == JOptionPane.YES_OPTION) {
             patient.getMedications().remove(row);
-            try { FileStorageUtil.savePatient(patient); } catch (IOException ignored) {}
+            try {
+                FileStorageUtil.savePatient(patient);
+            } catch (IOException ex) {
+                patient.getMedications().add(row, med);
+                JOptionPane.showMessageDialog(this,
+                        "Failed to save removal:\n" + ex.getMessage(),
+                        "Save Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             refreshTable();
         }
     }

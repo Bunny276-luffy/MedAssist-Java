@@ -40,7 +40,11 @@ public abstract class BaseReminder {
      * Initialises the {@code BaseReminder} with a cached scheduled thread pool.
      */
     protected BaseReminder() {
-        this.scheduler = Executors.newScheduledThreadPool(4);
+        this.scheduler = Executors.newScheduledThreadPool(4, r -> {
+            Thread t = new Thread(r, "MedAssist-ReminderWorker");
+            t.setDaemon(true);
+            return t;
+        });
     }
 
     /**

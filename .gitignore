@@ -38,3 +38,9 @@ build/
 *.log
 data/
 *.ser
+*.tmp
+patient_data.json
+escalation_state.json
+.env
+.env.*
+!.env.example

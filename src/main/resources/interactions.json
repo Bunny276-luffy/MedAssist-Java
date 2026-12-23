@@ -1,0 +1,747 @@
+{
+  "version": "1.0",
+  "description": "Non-clinical drug-drug and duplicate-therapy warning rules for MedAssist educational/research prototype",
+  "disclaimer": "NOT FOR CLINICAL USE. These warnings are informational only. Always consult a healthcare professional for medical decisions.",
+  "lastUpdated": "2026-12-23",
+  "interactions": [
+    {
+      "id": "INT-001",
+      "drugA": "Warfarin",
+      "drugB": "Aspirin",
+      "severity": "MAJOR",
+      "mechanism": "Additive anticoagulant effect - increased bleeding risk",
+      "clinicalEffect": "Significantly increased risk of major bleeding including intracranial hemorrhage",
+      "management": "Avoid combination unless specifically indicated (e.g., mechanical heart valve). If required, monitor INR more frequently and educate patient on bleeding signs.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-002",
+      "drugA": "Warfarin",
+      "drugB": "Clopidogrel",
+      "severity": "MAJOR",
+      "mechanism": "Dual antithrombotic therapy - additive bleeding risk",
+      "clinicalEffect": "Markedly increased major bleeding risk",
+      "management": "Use only when clearly indicated (e.g., recent stent + AF). Close INR monitoring, consider PPI for GI protection.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-003",
+      "drugA": "Warfarin",
+      "drugB": "Rivaroxaban",
+      "severity": "CONTRAINDICATED",
+      "mechanism": "Dual anticoagulation - no established safe transition without overlap protocol",
+      "clinicalEffect": "Severe bleeding risk",
+      "management": "DO NOT COMBINE. Follow specific transition protocols when switching between warfarin and DOACs.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-004",
+      "drugA": "Warfarin",
+      "drugB": "Apixaban",
+      "severity": "CONTRAINDICATED",
+      "mechanism": "Dual anticoagulation",
+      "clinicalEffect": "Severe bleeding risk",
+      "management": "DO NOT COMBINE. Follow specific transition protocols.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-005",
+      "drugA": "Warfarin",
+      "drugB": "Dabigatran",
+      "severity": "CONTRAINDICATED",
+      "mechanism": "Dual anticoagulation",
+      "clinicalEffect": "Severe bleeding risk",
+      "management": "DO NOT COMBINE. Follow specific transition protocols.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-006",
+      "drugA": "Warfarin",
+      "drugB": "Omeprazole",
+      "severity": "MODERATE",
+      "mechanism": "CYP2C19 inhibition may increase warfarin levels (variable effect)",
+      "clinicalEffect": "Potential INR elevation",
+      "management": "Monitor INR more closely when starting/stopping omeprazole. Consider pantoprazole as alternative with less CYP interaction.",
+      "evidenceLevel": "Probable"
+    },
+    {
+      "id": "INT-007",
+      "drugA": "Clopidogrel",
+      "drugB": "Omeprazole",
+      "severity": "MAJOR",
+      "mechanism": "Omeprazole inhibits CYP2C19, reducing clopidogrel activation to active metabolite",
+      "clinicalEffect": "Reduced antiplatelet effect - increased risk of stent thrombosis, MI, stroke",
+      "management": "AVOID COMBINATION. Use pantoprazole, ranitidine, or famotidine instead if PPI needed.",
+      "evidenceLevel": "Established (FDA Boxed Warning)"
+    },
+    {
+      "id": "INT-008",
+      "drugA": "Clopidogrel",
+      "drugB": "Pantoprazole",
+      "severity": "MINOR",
+      "mechanism": "Pantoprazole has minimal CYP2C19 inhibition",
+      "clinicalEffect": "Clinically insignificant effect on clopidogrel activation",
+      "management": "Preferred PPI if clopidogrel patient requires acid suppression.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-009",
+      "drugA": "Aspirin",
+      "drugB": "Ibuprofen",
+      "severity": "MODERATE",
+      "mechanism": "Ibuprofen competes with aspirin for COX-1 binding site, blocking aspirin's antiplatelet effect",
+      "clinicalEffect": "Loss of cardioprotective effect of low-dose aspirin",
+      "management": "Separate doses: take aspirin at least 30 min before or 8 hours after ibuprofen. Consider alternative NSAID (naproxen) or acetaminophen.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-010",
+      "drugA": "Aspirin",
+      "drugB": "Naproxen",
+      "severity": "MODERATE",
+      "mechanism": "Additive GI toxicity + potential interference with aspirin antiplatelet effect",
+      "clinicalEffect": "Increased GI bleeding risk; possible reduced cardioprotection",
+      "management": "Use with caution. Add PPI if long-term combination needed. Consider acetaminophen for pain.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-011",
+      "drugA": "Rivaroxaban",
+      "drugB": "Aspirin",
+      "severity": "MAJOR",
+      "mechanism": "Dual antithrombotic - additive bleeding risk",
+      "clinicalEffect": "Increased major bleeding (COMPASS trial: benefit in CAD/PAD but increased bleeding)",
+      "management": "Only use combination when specifically indicated (e.g., chronic CAD/PAD per COMPASS). Not routine for AFib.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-012",
+      "drugA": "Apixaban",
+      "drugB": "Aspirin",
+      "severity": "MAJOR",
+      "mechanism": "Dual antithrombotic - additive bleeding",
+      "clinicalEffect": "Increased bleeding without clear ischemic benefit in most AF patients",
+      "management": "Avoid routine combination in AFib. Only if specific indication (recent ACS/stent).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-013",
+      "drugA": "Metformin",
+      "drugB": "Contrast Media (IV)",
+      "severity": "MAJOR",
+      "mechanism": "Contrast-induced nephropathy risk -> metformin accumulation -> lactic acidosis",
+      "clinicalEffect": "Potentially fatal lactic acidosis",
+      "management": "HOLD metformin at time of and for 48h after IV contrast. Check renal function before restarting.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-014",
+      "drugA": "Metformin",
+      "drugB": "Furosemide",
+      "severity": "MODERATE",
+      "mechanism": "Loop diuretic -> volume depletion -> reduced renal function -> metformin accumulation risk",
+      "clinicalEffect": "Increased lactic acidosis risk",
+      "management": "Monitor renal function closely. Ensure adequate hydration. Consider metformin dose reduction if high-dose furosemide.",
+      "evidenceLevel": "Probable"
+    },
+    {
+      "id": "INT-015",
+      "drugA": "Metformin",
+      "drugB": "Cimetidine",
+      "severity": "MODERATE",
+      "mechanism": "Cimetidine reduces renal tubular secretion of metformin",
+      "clinicalEffect": "Increased metformin levels -> lactic acidosis risk",
+      "management": "Monitor renal function. Consider alternative H2 blocker (famotidine, ranitidine) or dose adjust metformin.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-016",
+      "drugA": "ACE Inhibitors (Ramipril, Enalapril, Lisinopril)",
+      "drugB": "Potassium Supplements / K-sparing Diuretics (Spironolactone)",
+      "severity": "MAJOR",
+      "mechanism": "Additive hyperkalemia risk - ACEi reduces aldosterone + K+ supplement/sparing",
+      "clinicalEffect": "Severe hyperkalemia -> cardiac arrhythmia risk",
+      "management": "Monitor K+ within 1-2 weeks of initiation/dose change. Avoid combination if possible, or use lowest doses with strict monitoring.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-017",
+      "drugA": "ARBs (Telmisartan, Losartan, Valsartan)",
+      "drugB": "Potassium Supplements / K-sparing Diuretics (Spironolactone)",
+      "severity": "MAJOR",
+      "mechanism": "Additive hyperkalemia - ARB reduces aldosterone + K+ retention",
+      "clinicalEffect": "Severe hyperkalemia -> cardiac arrhythmia",
+      "management": "Monitor K+ closely. Avoid combination if possible.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-018",
+      "drugA": "ACE Inhibitors / ARBs",
+      "drugB": "NSAIDs (Ibuprofen, Naproxen, Diclofenac)",
+      "severity": "MODERATE",
+      "mechanism": "NSAIDs reduce prostaglandin-mediated renal vasodilation -> reduced GFR; ACEi/ARB also reduce GFR via efferent arteriole dilation",
+      "clinicalEffect": "Acute kidney injury risk, reduced antihypertensive effect, hyperkalemia",
+      "management": "Monitor renal function and K+ if combination needed. Short-term use preferred. Ensure hydration.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-019",
+      "drugA": "Lithium",
+      "drugB": "ACE Inhibitors / ARBs / Diuretics (Thiazide, Loop)",
+      "severity": "MAJOR",
+      "mechanism": "Reduced lithium clearance -> lithium toxicity",
+      "clinicalEffect": "Neurological toxicity (tremor, confusion, seizures), renal toxicity",
+      "management": "Avoid combination if possible. If required, monitor lithium levels weekly initially, then monthly. Dose adjust lithium.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-020",
+      "drugA": "Digoxin",
+      "drugB": "Amiodarone",
+      "severity": "MAJOR",
+      "mechanism": "Amiodarone inhibits P-gp and reduces digoxin clearance",
+      "clinicalEffect": "Digoxin toxicity (nausea, arrhythmias, visual changes)",
+      "management": "Reduce digoxin dose by 50% when starting amiodarone. Monitor digoxin levels closely.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-021",
+      "drugA": "Digoxin",
+      "drugB": "Verapamil / Diltiazem",
+      "severity": "MODERATE",
+      "mechanism": "P-gp inhibition -> increased digoxin levels",
+      "clinicalEffect": "Digoxin toxicity risk",
+      "management": "Monitor digoxin levels. Reduce digoxin dose if needed.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-022",
+      "drugA": "Simvastatin",
+      "drugB": "Clarithromycin / Erythromycin / Azithromycin",
+      "severity": "MAJOR",
+      "mechanism": "Strong CYP3A4 inhibition -> markedly increased simvastatin levels",
+      "clinicalEffect": "Rhabdomyolysis risk (CK elevation, myopathy, renal failure)",
+      "management": "CONTRAINDICATED with clarithromycin/erythromycin. With azithromycin: lower risk but monitor. Consider holding statin during antibiotic course or switch to rosuvastatin/pravastatin.",
+      "evidenceLevel": "Established (FDA Contraindication)"
+    },
+    {
+      "id": "INT-023",
+      "drugA": "Simvastatin",
+      "drugB": "Amiodarone",
+      "severity": "MAJOR",
+      "mechanism": "CYP3A4 inhibition + P-gp inhibition",
+      "clinicalEffect": "Rhabdomyolysis risk",
+      "management": "Max simvastatin 20mg daily with amiodarone. Consider alternative statin (rosuvastatin, pravastatin).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-024",
+      "drugA": "Simvastatin",
+      "drugB": "Diltiazem / Verapamil",
+      "severity": "MODERATE",
+      "mechanism": "Moderate CYP3A4 inhibition",
+      "clinicalEffect": "Increased myopathy risk",
+      "management": "Max simvastatin 10mg daily with diltiazem/verapamil. Monitor CK if symptoms.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-025",
+      "drugA": "Atorvastatin",
+      "drugB": "Clarithromycin / Itraconazole / Ketoconazole / HIV Protease Inhibitors",
+      "severity": "MAJOR",
+      "mechanism": "Strong CYP3A4 inhibition",
+      "clinicalEffect": "Rhabdomyolysis risk",
+      "management": "Avoid combination or use lowest atorvastatin dose with close monitoring. Consider rosuvastatin/pravastatin alternative.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-026",
+      "drugA": "Statins (Atorvastatin, Rosuvastatin, Simvastatin)",
+      "drugB": "Gemfibrozil",
+      "severity": "MAJOR",
+      "mechanism": "Gemfibrozil inhibits statin glucuronidation and OATP1B1 transport",
+      "clinicalEffect": "Markedly increased statin levels -> rhabdomyolysis",
+      "management": "AVOID gemfibrozil-statin combination. Fenofibrate is safer alternative if fibrate needed.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-027",
+      "drugA": "Methotrexate (weekly)",
+      "drugB": "NSAIDs / Aspirin",
+      "severity": "MODERATE",
+      "mechanism": "NSAIDs reduce renal prostaglandins -> decreased methotrexate clearance",
+      "clinicalEffect": "Methotrexate toxicity (myelosuppression, hepatotoxicity, mucositis)",
+      "management": "Avoid high-dose NSAIDs with methotrexate. If low-dose aspirin for CV protection, monitor CBC, LFTs, renal function closely.",
+      "evidenceLevel": "Probable"
+    },
+    {
+      "id": "INT-028",
+      "drugA": "Methotrexate (weekly)",
+      "drugB": "Trimethoprim-Sulfamethoxazole (Bactrim/Septran)",
+      "severity": "MAJOR",
+      "mechanism": "TMP-SMX inhibits renal tubular secretion of methotrexate + additive folate antagonism",
+      "clinicalEffect": "Severe methotrexate toxicity - pancytopenia, mucositis, death reported",
+      "management": "AVOID COMBINATION. If TMP-SMX essential, hold methotrexate during antibiotic course and monitor closely.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-029",
+      "drugA": "Methotrexate (weekly)",
+      "drugB": "Proton Pump Inhibitors (Omeprazole, Pantoprazole)",
+      "severity": "MODERATE",
+      "mechanism": "PPIs may reduce methotrexate clearance (weak evidence)",
+      "clinicalEffect": "Possible increased methotrexate levels",
+      "management": "Monitor CBC, LFTs, renal function if on both. Not absolute contraindication.",
+      "evidenceLevel": "Possible"
+    },
+    {
+      "id": "INT-030",
+      "drugA": "SSRIs (Sertraline, Escitalopram, Fluoxetine)",
+      "drugB": "NSAIDs / Aspirin / Anticoagulants",
+      "severity": "MODERATE",
+      "mechanism": "SSRI impairs platelet serotonin uptake + NSAID/anticoagulant effects -> additive bleeding",
+      "clinicalEffect": "Increased GI bleeding risk",
+      "management": "Monitor for bleeding. Consider PPI if long-term combination. Avoid if high bleeding risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-031",
+      "drugA": "SSRIs / SNRIs (Duloxetine, Venlafaxine)",
+      "drugB": "Tramadol / Meperidine / Linezolid / MAOIs",
+      "severity": "MAJOR",
+      "mechanism": "Serotonin syndrome - excessive serotonergic activity",
+      "clinicalEffect": "Hyperthermia, rigidity, autonomic instability, altered mental status - potentially fatal",
+      "management": "AVOID COMBINATION. Washout periods required when switching. Educate patient on serotonin syndrome symptoms.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-032",
+      "drugA": "MAOIs (Phenelzine, Tranylcypromine)",
+      "drugB": "SSRIs / SNRIs / TCAs / Tramadol / Meperidine / Dextromethorphan / Sympathomimetics",
+      "severity": "CONTRAINDICATED",
+      "mechanism": "Serotonin syndrome / Hypertensive crisis",
+      "clinicalEffect": "Potentially fatal",
+      "management": "STRICTLY CONTRAINDICATED. 14-day washout required between MAOI and serotonergic agents.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-033",
+      "drugA": "Benzodiazepines (Alprazolam, Clonazepam, Lorazepam)",
+      "drugB": "Opioids (Morphine, Oxycodone, Tramadol, Codeine)",
+      "severity": "MAJOR",
+      "mechanism": "Additive CNS and respiratory depression",
+      "clinicalEffect": "Respiratory depression, sedation, coma, death",
+      "management": "AVOID if possible. If required, use lowest doses, short duration, close monitoring. Educate on risks. FDA Boxed Warning.",
+      "evidenceLevel": "Established (FDA Boxed Warning)"
+    },
+    {
+      "id": "INT-034",
+      "drugA": "Benzodiazepines / Z-drugs (Zolpidem)",
+      "drugB": "Alcohol",
+      "severity": "MAJOR",
+      "mechanism": "Additive CNS depression, respiratory depression",
+      "clinicalEffect": "Severe sedation, respiratory depression, accidents, death",
+      "management": "AVOID alcohol completely with benzodiazepines/Z-drugs.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-035",
+      "drugA": "Gabapentin / Pregabalin",
+      "drugB": "Opioids / Benzodiazepines / Alcohol",
+      "severity": "MAJOR",
+      "mechanism": "Additive CNS and respiratory depression",
+      "clinicalEffect": "Respiratory depression, overdose death risk increased",
+      "management": "Use with extreme caution. Lowest doses. Monitor respiratory status. FDA warning on gabapentinoids + opioids.",
+      "evidenceLevel": "Established (FDA Warning)"
+    },
+    {
+      "id": "INT-036",
+      "drugA": "ACE Inhibitors / ARBs",
+      "drugB": "Sacubitril/Valsartan (Entresto)",
+      "severity": "CONTRAINDICATED",
+      "mechanism": "Dual neprilysin/RAAS inhibition -> angioedema risk",
+      "clinicalEffect": "Severe angioedema (airway compromise)",
+      "management": "36-hour washout required when switching between ACEi/ARB and sacubitril/valsartan.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-037",
+      "drugA": "Dabigatran",
+      "drugB": "P-gp Inducers (Rifampin, Carbamazepine, Phenytoin, St. John's Wort)",
+      "severity": "MAJOR",
+      "mechanism": "P-gp induction -> reduced dabigatran levels -> loss of anticoagulant effect",
+      "clinicalEffect": "Increased thrombotic risk (stroke, VTE)",
+      "management": "AVOID combination. Use alternative anticoagulant.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-038",
+      "drugA": "Rivaroxaban / Apixaban",
+      "drugB": "Strong CYP3A4 + P-gp Inducers (Rifampin, Carbamazepine, Phenytoin, St. John's Wort)",
+      "severity": "MAJOR",
+      "mechanism": "Reduced DOAC levels -> loss of anticoagulant effect",
+      "clinicalEffect": "Increased thrombotic risk",
+      "management": "AVOID combination. Use alternative anticoagulant (warfarin with monitoring).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-039",
+      "drugA": "Rivaroxaban / Apixaban",
+      "drugB": "Strong CYP3A4 + P-gp Inhibitors (Ketoconazole, Itraconazole, Clarithromycin, HIV Protease Inhibitors)",
+      "severity": "MAJOR",
+      "mechanism": "Increased DOAC levels -> bleeding risk",
+      "clinicalEffect": "Major bleeding",
+      "management": "Avoid with rivaroxaban. Apixaban: reduce dose to 2.5mg BID if also meets criteria (age≥80, wt≤60kg, Cr≥1.5).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-040",
+      "drugA": "Levothyroxine",
+      "drugB": "Calcium / Iron / Magnesium / Aluminum Antacids / PPIs / Sucralfate / Cholestyramine / Sevelamer",
+      "severity": "MODERATE",
+      "mechanism": "Chelation/binding in GI tract -> reduced levothyroxine absorption",
+      "clinicalEffect": "Hypothyroidism symptoms, TSH elevation",
+      "management": "Separate administration by ≥4 hours. Take levothyroxine on empty stomach 30-60 min before breakfast with water only.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-041",
+      "drugA": "Bisphosphonates (Alendronate, Risedronate)",
+      "drugB": "Calcium / Iron / Antacids / Food / Beverages (except water)",
+      "severity": "MODERATE",
+      "mechanism": "Chelation -> drastically reduced absorption (<1% bioavailability)",
+      "clinicalEffect": "Treatment failure - no bone density benefit",
+      "management": "Take with full glass of plain water 30-60 min before ANY food, drink, or other meds. Remain upright.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-042",
+      "drugA": "Quinolones (Ciprofloxacin, Levofloxacin, Moxifloxacin)",
+      "drugB": "Cations (Ca, Mg, Al, Fe, Zn) - Antacids, Supplements, Dairy",
+      "severity": "MODERATE",
+      "mechanism": "Chelation -> reduced quinolone absorption",
+      "clinicalEffect": "Treatment failure, resistance development",
+      "management": "Separate by ≥2 hours (before) or ≥4-6 hours (after).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-043",
+      "drugA": "Tetracyclines (Doxycycline, Minocycline)",
+      "drugB": "Cations (Ca, Mg, Al, Fe) - Antacids, Supplements, Dairy",
+      "severity": "MODERATE",
+      "mechanism": "Chelation -> reduced absorption",
+      "clinicalEffect": "Treatment failure",
+      "management": "Separate by ≥2-3 hours.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-044",
+      "drugA": "Rifampin",
+      "drugB": "Oral Contraceptives / Warfarin / DOACs / Many CYP3A4 substrates",
+      "severity": "MAJOR",
+      "mechanism": "Potent CYP3A4/2C9/2C19/P-gp induction -> reduced levels of substrates",
+      "clinicalEffect": "Contraceptive failure, loss of anticoagulation, treatment failure",
+      "management": "Avoid combination with critical narrow-therapeutic-index drugs. Use alternative contraception (non-hormonal or higher dose). Monitor INR/levels closely.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-045",
+      "drugA": "Carbamazepine",
+      "drugB": "Oral Contraceptives / Warfarin / DOACs / Lamotrigine / Valproate / Many CYP3A4 substrates",
+      "severity": "MAJOR",
+      "mechanism": "Auto-induction + CYP3A4 induction",
+      "clinicalEffect": "Contraceptive failure, loss of anticoagulation, reduced levels of co-administered drugs",
+      "management": "Use alternative contraception. Monitor levels of affected drugs. Dose adjustments often needed.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "INT-046",
+      "drugA": "Phenytoin",
+      "drugB": "Oral Contraceptives / Warfarin / DOACs / Many drugs",
+      "severity": "MAJOR",
+      "mechanism": "CYP3A4/2C9/2C19 induction",
+      "clinicalEffect": "Contraceptive failure, anticoagulation loss, reduced drug levels",
+      "management": "Alternative contraception. Monitor levels. Phenytoin itself has narrow therapeutic index - monitor its level too.",
+      "evidenceLevel": "Established"
+    }
+  ],
+  "duplicateTherapyWarnings": [
+    {
+      "id": "DUP-001",
+      "category": "ACE Inhibitor + ARB",
+      "drugs": ["Ramipril", "Enalapril", "Lisinopril", "Perindopril", "Telmisartan", "Losartan", "Valsartan", "Olmesartan", "Candesartan", "Irbesartan"],
+      "severity": "MAJOR",
+      "warning": "Dual RAAS blockade (ACEi + ARB) increases hyperkalemia, AKI, and hypotension risk without clear mortality benefit in most conditions. Generally avoided except specific indications (e.g., proteinuric CKD under nephrology care).",
+      "evidenceLevel": "Established (ONTARGET, VA NEPHRON-D trials)"
+    },
+    {
+      "id": "DUP-002",
+      "category": "ACE Inhibitor + ACE Inhibitor",
+      "drugs": ["Ramipril", "Enalapril", "Lisinopril", "Perindopril", "Captopril", "Fosinopril", "Benazepril", "Quinapril"],
+      "severity": "MAJOR",
+      "warning": "Duplicate ACE inhibitor therapy - no additive benefit, increased adverse effects (cough, hyperkalemia, AKI, angioedema).",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-003",
+      "category": "ARB + ARB",
+      "drugs": ["Telmisartan", "Losartan", "Valsartan", "Olmesartan", "Candesartan", "Irbesartan", "Azilsartan", "Eprosartan"],
+      "severity": "MAJOR",
+      "warning": "Duplicate ARB therapy - no additive benefit, increased adverse effects.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-004",
+      "category": "Beta-Blocker + Beta-Blocker",
+      "drugs": ["Metoprolol", "Bisoprolol", "Carvedilol", "Atenolol", "Nebivolol", "Propranolol", "Labetalol"],
+      "severity": "MODERATE",
+      "warning": "Duplicate beta-blocker therapy may cause excessive bradycardia, hypotension, fatigue. Sometimes used intentionally (e.g., carvedilol + metoprolol in specific HF protocols) but generally avoid.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-005",
+      "category": "Calcium Channel Blocker + Calcium Channel Blocker (DHP + DHP)",
+      "drugs": ["Amlodipine", "Nifedipine", "Felodipine", "Nicardipine", "Lercanidipine", "Cilnidipine"],
+      "severity": "MODERATE",
+      "warning": "Duplicate DHP-CCB therapy - additive edema, hypotension, reflex tachycardia. Sometimes used for resistant hypertension but monitor closely.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-006",
+      "category": "Statin + Statin",
+      "drugs": ["Atorvastatin", "Rosuvastatin", "Simvastatin", "Pravastatin", "Lovastatin", "Fluvastatin", "Pitavastatin"],
+      "severity": "MAJOR",
+      "warning": "Duplicate statin therapy - NO additive LDL lowering benefit, markedly increased myopathy/rhabdomyolysis risk. NEVER combine two statins.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-007",
+      "category": "Sulfonylurea + Sulfonylurea",
+      "drugs": ["Glimepiride", "Gliclazide", "Glipizide", "Glyburide", "Tolbutamide", "Chlorpropamide"],
+      "severity": "MAJOR",
+      "warning": "Duplicate sulfonylurea - additive hypoglycemia risk without additional glycemic benefit.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-008",
+      "category": "DPP-4 Inhibitor + DPP-4 Inhibitor",
+      "drugs": ["Sitagliptin", "Vildagliptin", "Linagliptin", "Saxagliptin", "Alogliptin", "Teneligliptin"],
+      "severity": "MAJOR",
+      "warning": "Duplicate DPP-4 inhibitor - no additional benefit, increased cost and potential side effects.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-009",
+      "category": "SGLT2 Inhibitor + SGLT2 Inhibitor",
+      "drugs": ["Empagliflozin", "Dapagliflozin", "Canagliflozin", "Ertugliflozin"],
+      "severity": "MAJOR",
+      "warning": "Duplicate SGLT2 inhibitor - no additional benefit, additive genital infection, volume depletion, DKA risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-010",
+      "category": "GLP-1 RA + GLP-1 RA",
+      "drugs": ["Liraglutide", "Semaglutide", "Dulaglutide", "Exenatide", "Lixisenatide"],
+      "severity": "MAJOR",
+      "warning": "Duplicate GLP-1 receptor agonist - no additional benefit, additive GI side effects, pancreatitis risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-011",
+      "category": "Thiazide Diuretic + Thiazide Diuretic",
+      "drugs": ["Hydrochlorothiazide", "Chlorthalidone", "Indapamide", "Metolazone"],
+      "severity": "MODERATE",
+      "warning": "Duplicate thiazide - additive electrolyte disturbance (hypokalemia, hyponatremia), hyperuricemia, hyperglycemia.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-012",
+      "category": "Loop Diuretic + Loop Diuretic",
+      "drugs": ["Furosemide", "Bumetanide", "Torsemide", "Ethacrynic Acid"],
+      "severity": "MODERATE",
+      "warning": "Duplicate loop diuretic - additive ototoxicity, electrolyte depletion, volume depletion risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-013",
+      "category": "Anticoagulant + Anticoagulant (Warfarin + DOAC / DOAC + DOAC)",
+      "drugs": ["Warfarin", "Rivaroxaban", "Apixaban", "Dabigatran", "Edoxaban"],
+      "severity": "CONTRAINDICATED",
+      "warning": "Dual therapeutic anticoagulation - CONTRAINDICATED except during specific transition protocols. Severe bleeding risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-014",
+      "category": "Antiplatelet + Antiplatelet (Aspirin + Clopidogrel / Aspirin + Ticagrelor / Clopidogrel + Ticagrelor)",
+      "drugs": ["Aspirin", "Clopidogrel", "Ticagrelor", "Prasugrel", "Dipyridamole", "Cilostazol"],
+      "severity": "MODERATE",
+      "warning": "Dual antiplatelet therapy (DAPT) - indicated for specific durations post-ACS/stent (typically 6-12 months). Beyond indicated duration, bleeding risk outweighs benefit. NOT for chronic use without clear indication.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-015",
+      "category": "Benzodiazepine + Benzodiazepine",
+      "drugs": ["Alprazolam", "Clonazepam", "Lorazepam", "Diazepam", "Temazepam", "Oxazepam", "Chlordiazepoxide"],
+      "severity": "MODERATE",
+      "warning": "Duplicate benzodiazepine - additive sedation, respiratory depression, dependence, fall risk. Sometimes used short-term for different indications (e.g., daytime anxiety + nighttime insomnia) but generally avoid chronic duplication.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-016",
+      "category": "SSRI + SSRI",
+      "drugs": ["Sertraline", "Escitalopram", "Fluoxetine", "Paroxetine", "Citalopram", "Fluvoxamine"],
+      "severity": "MAJOR",
+      "warning": "Duplicate SSRI - serotonin syndrome risk, no additional antidepressant benefit.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-017",
+      "category": "SNRI + SNRI",
+      "drugs": ["Duloxetine", "Venlafaxine", "Desvenlafaxine", "Levomilnacipran", "Milnacipran"],
+      "severity": "MAJOR",
+      "warning": "Duplicate SNRI - serotonin syndrome risk, no additional benefit.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-018",
+      "category": "SSRI + SNRI",
+      "drugs": ["Sertraline", "Escitalopram", "Fluoxetine", "Duloxetine", "Venlafaxine", "Desvenlafaxine"],
+      "severity": "MAJOR",
+      "warning": "SSRI + SNRI combination - serotonin syndrome risk. Generally avoided unless under psychiatric specialist care for treatment-resistant depression.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-019",
+      "category": "Opioid + Opioid (Chronic)",
+      "drugs": ["Morphine", "Oxycodone", "Hydromorphone", "Fentanyl", "Tramadol", "Codeine", "Buprenorphine", "Methadone", "Tapentadol"],
+      "severity": "MODERATE",
+      "warning": "Chronic duplicate opioid therapy - additive respiratory depression, sedation, constipation, dependence, overdose risk. Short-term rotation or breakthrough dosing excepted. Long-acting + short-acting for breakthrough is standard, not two long-acting.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-020",
+      "category": "NSAID + NSAID (Including COX-2)",
+      "drugs": ["Ibuprofen", "Naproxen", "Diclofenac", "Celecoxib", "Etoricoxib", "Meloxicam", "Indomethacin", "Piroxicam", "Ketorolac"],
+      "severity": "MODERATE",
+      "warning": "Duplicate NSAID - additive GI toxicity (ulcer, bleeding), renal toxicity, cardiovascular risk. No additional analgesic benefit. Topical + oral sometimes used but monitor.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-021",
+      "category": "PPI + PPI",
+      "drugs": ["Omeprazole", "Pantoprazole", "Esomeprazole", "Lansoprazole", "Rabeprazole", "Dexlansoprazole"],
+      "severity": "MINOR",
+      "warning": "Duplicate PPI - no additional acid suppression benefit, increased cost, long-term risks (B12, Mg, fractures, C. diff, pneumonia). Sometimes used short-term for refractory symptoms.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-022",
+      "category": "Insulin + Insulin (Basal + Basal)",
+      "drugs": ["Insulin Glargine U100", "Insulin Glargine U300 (Toujeo)", "Insulin Detemir", "Insulin Degludec", "NPH Insulin"],
+      "severity": "MAJOR",
+      "warning": "Duplicate basal insulin - NO benefit, unpredictable hypoglycemia risk. NEVER combine two basal insulins. Basal + bolus/prandial is standard, not basal + basal.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-023",
+      "category": "Alpha-Blocker + Alpha-Blocker (BPH)",
+      "drugs": ["Tamsulosin", "Alfuzosin", "Silodosin", "Doxazosin", "Terazosin", "Prazosin"],
+      "severity": "MODERATE",
+      "warning": "Duplicate alpha-blocker for BPH - additive orthostatic hypotension, dizziness, syncope risk.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-024",
+      "category": "5-ARI + 5-ARI",
+      "drugs": ["Finasteride", "Dutasteride"],
+      "severity": "MAJOR",
+      "warning": "Duplicate 5-alpha-reductase inhibitor - no additional benefit, additive sexual dysfunction, mood effects.",
+      "evidenceLevel": "Established"
+    },
+    {
+      "id": "DUP-025",
+      "category": "Anticholinergic (Bladder) + Anticholinergic",
+      "drugs": ["Oxybutynin", "Tolterodine", "Solifenacin", "Darifenacin", "Fesoterodine", "Trospium", "Mirabegron (beta-3 agonist)"],
+      "severity": "MODERATE",
+      "warning": "Duplicate anticholinergic for OAB - additive dry mouth, constipation, cognitive impairment (elderly), urinary retention, blurred vision. Anticholinergic burden cumulative.",
+      "evidenceLevel": "Established"
+    }
+  ],
+  "lasaWarnings": [
+    {
+      "pair": ["Metformin", "Metoprolol"],
+      "risk": "Look-alike/sound-alike: both start with 'Met', similar suffixes. Metformin = diabetes, Metoprolol = beta-blocker for BP/heart.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Glimepiride", "Glipizide", "Glyburide", "Gliclazide"],
+      "risk": "All sulfonylureas for diabetes with similar names. Different durations, hypoglycemia risks, renal adjustments.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Amlodipine", "Amiloride", "Amiodarone"],
+      "risk": "Amlodipine = CCB for BP; Amiloride = K-sparing diuretic; Amiodarone = antiarrhythmic. Very different uses and toxicities.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Telmisartan", "Valsartan", "Losartan", "Olmesartan", "Candesartan", "Irbesartan"],
+      "risk": "All ARBs for BP - similar names, different pharmacokinetics, dosing, and specific indications.",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Atorvastatin", "Rosuvastatin", "Simvastatin", "Pravastatin", "Lovastatin", "Fluvastatin"],
+      "risk": "All statins - different potencies, drug interactions (CYP3A4 vs non-3A4), dosing times, renal adjustments.",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Omeprazole", "Pantoprazole", "Esomeprazole", "Lansoprazole", "Rabeprazole", "Dexlansoprazole"],
+      "risk": "All PPIs - similar names, different CYP interactions (omeprazole/esomeprazole inhibit CYP2C19, pantoprazole minimal), clopidogrel interaction critical.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Cetirizine", "Levocetirizine", "Fexofenadine", "Desloratadine", "Loratadine"],
+      "risk": "All 2nd-gen antihistamines - similar names, different sedation, renal dosing, fruit juice interactions (fexofenadine).",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Rivaroxaban", "Apixaban", "Dabigatran", "Edoxaban"],
+      "risk": "All DOACs - similar indications but DIFFERENT renal adjustments, reversal agents, food requirements, monitoring. NOT interchangeable.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Alprazolam", "Lorazepam", "Clonazepam", "Diazepam", "Temazepam", "Oxazepam"],
+      "risk": "All benzodiazepines - different half-lives, potencies, indications (anxiety vs seizure vs insomnia), dependence profiles.",
+      "severity": "HIGH"
+    },
+    {
+      "pair": ["Carvedilol", "Labetalol", "Metoprolol", "Bisoprolol", "Nebivolol"],
+      "risk": "All beta-blockers - Carvedilol/Labetalol = non-selective + alpha; Metoprolol/Bisoprolol/Nebivolol = beta-1 selective. Different HF indications.",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Duloxetine", "Duloxetine-DR"],
+      "risk": "Same drug different formulations - immediate vs delayed release. NOT interchangeable without dose adjustment.",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Insulin Glargine U100 (Lantus/Basalog)", "Insulin Glargine U300 (Toujeo)"],
+      "risk": "Same analog, DIFFERENT concentration (100 vs 300 units/mL). NOT interchangeable unit-for-unit. 3x concentration difference.",
+      "severity": "CRITICAL"
+    },
+    {
+      "pair": ["Methotrexate Weekly", "Methotrexate Daily (Error)"],
+      "risk": "WEEKLY dosing for RA/psoriasis vs DAILY dosing (cancer). DAILY dosing by mistake is FATAL. This is a critical dispensing error.",
+      "severity": "CRITICAL"
+    },
+    {
+      "pair": ["Prednisolone", "Prednisone", "Methylprednisolone", "Dexamethasone", "Hydrocortisone"],
+      "risk": "All corticosteroids - different potencies, durations, mineralocorticoid activity. NOT interchangeable 1:1.",
+      "severity": "MODERATE"
+    },
+    {
+      "pair": ["Warfarin", "Acenocoumarol", "Phenprocoumon"],
+      "risk": "All vitamin K antagonists - different half-lives, monitoring, dosing. Warfarin most common but others used in some countries.",
+      "severity": "MODERATE"
+    }
+  ]
+}

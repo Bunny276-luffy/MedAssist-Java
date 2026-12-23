@@ -1,5 +1,6 @@
 package com.medassist.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.time.LocalTime;
 
@@ -17,6 +18,7 @@ import java.time.LocalTime;
  * @version 1.0
  * @see MedicationStatus
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Medication implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -55,6 +57,13 @@ public class Medication implements Serializable {
         this.frequency = frequency;
         this.scheduledTime = scheduledTime;
         this.isCritical = isCritical;
+        this.status = MedicationStatus.PENDING;
+    }
+
+    /**
+     * No-arg constructor for JSON deserialization.
+     */
+    public Medication() {
         this.status = MedicationStatus.PENDING;
     }
 

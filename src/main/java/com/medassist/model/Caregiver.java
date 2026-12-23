@@ -1,5 +1,6 @@
 package com.medassist.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 
 /**
@@ -14,6 +15,7 @@ import java.io.Serializable;
  * @author MedAssist Team
  * @version 1.0
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Caregiver implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -43,6 +45,12 @@ public class Caregiver implements Serializable {
         this.email = email;
         this.phone = phone;
         this.relationship = relationship;
+    }
+
+    /**
+     * No-arg constructor for JSON deserialization.
+     */
+    public Caregiver() {
     }
 
     // -------------------------------------------------------------------------
